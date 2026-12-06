@@ -1,0 +1,759 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/EC4010_Calculator
+varithmetic_core
+Z1 !s110 1789726284
+!i10b 1
+!s100 ekegVAG4^J2E`]]GkaNJP0
+Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+IPGJU?^HJK@e5XRnz7li380
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1789665869
+8arithmetic_core.v
+Farithmetic_core.v
+!i122 5
+L0 1 186
+Z4 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z5 !s108 1789726284.000000
+Z6 !s107 two_digit_to_binary.v|tb_calculator_top.v|tb_calculator_negative.v|tb_calculator_error.v|tb_calculator_division.v|tb_arithmetic_core.v|switch_encoder.v|subtractor_8bit.v|state_controller.v|signed_multiplier.v|signed_addsub.v|sign_storage.v|seven_segment_decoder.v|ripple_adder_8bit.v|ripple_adder_16bit.v|result_selector.v|result_display.v|register_4bit.v|range_checker.v|operation_encoder.v|operand_builder.v|multiplier_8bit.v|key_debouncer_dual.v|input_storage.v|input_display_selector.v|input_display.v|full_adder.v|divider_8bit.v|control_logic.v|comparator_8bit.v|calculator_top.v|button_pulse.v|binary_to_decimal.v|arithmetic_core.v|
+Z7 !s90 -reportprogress|300|arithmetic_core.v|binary_to_decimal.v|button_pulse.v|calculator_top.v|comparator_8bit.v|control_logic.v|divider_8bit.v|full_adder.v|input_display.v|input_display_selector.v|input_storage.v|key_debouncer_dual.v|multiplier_8bit.v|operand_builder.v|operation_encoder.v|range_checker.v|register_4bit.v|result_display.v|result_selector.v|ripple_adder_16bit.v|ripple_adder_8bit.v|seven_segment_decoder.v|sign_storage.v|signed_addsub.v|signed_multiplier.v|state_controller.v|subtractor_8bit.v|switch_encoder.v|tb_arithmetic_core.v|tb_calculator_division.v|tb_calculator_error.v|tb_calculator_negative.v|tb_calculator_top.v|two_digit_to_binary.v|
+!i113 1
+Z8 tCvgOpt 0
+vbinary_to_decimal
+R1
+!i10b 1
+!s100 ^oL[NRkYzTMH;z6bbS;TQ0
+R2
+I:B2fFbndKiiCl70MegaId2
+R3
+R0
+w1789666147
+8binary_to_decimal.v
+Fbinary_to_decimal.v
+!i122 5
+L0 1 223
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vbutton_pulse
+R1
+!i10b 1
+!s100 zd]H0ae`XCn?a7_kXA2K21
+R2
+I9MmDi2>ajJJ0Sn:WQHd^80
+R3
+R0
+w1789662720
+8button_pulse.v
+Fbutton_pulse.v
+!i122 5
+L0 1 24
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcalculator_top
+R1
+!i10b 1
+!s100 ZAFU5e=ggRec6:?_hkM`L3
+R2
+I?Rma5Q48TDB@Dz<bD]OV;2
+R3
+R0
+w1789667556
+8calculator_top.v
+Fcalculator_top.v
+!i122 5
+L0 1 594
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcomparator_8bit
+R1
+!i10b 1
+!s100 3k6N@:GI;UlL7FK]WZ^5W1
+R2
+ILi17XEYS=l5?43l_LPU=;0
+R3
+R0
+w1789659971
+8comparator_8bit.v
+Fcomparator_8bit.v
+!i122 5
+Z9 L0 1 146
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcontrol_logic
+R1
+!i10b 1
+!s100 kklQ8nE`A0`V`^O6B1J452
+R2
+ICYzKL5WfcU]j12MmK;3QS2
+R3
+R0
+w1789666887
+8control_logic.v
+Fcontrol_logic.v
+!i122 5
+R9
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vdivider_8bit
+R1
+!i10b 1
+!s100 2c3GCneLBCif5452=UEH;1
+R2
+I?W35moMGGPFTm9NMYGV6h0
+R3
+R0
+w1789665368
+8divider_8bit.v
+Fdivider_8bit.v
+!i122 5
+L0 1 264
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vfull_adder
+R1
+!i10b 1
+!s100 o?RYzWFGkMimdBAJQSF>z3
+R2
+IM<^3SX9Z68YT7K5W6?;B@2
+R3
+R0
+w1789657449
+8full_adder.v
+Ffull_adder.v
+!i122 5
+L0 1 21
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vinput_display
+R1
+!i10b 1
+!s100 B^FjKi3FE6CSP6_nT@0cV2
+R2
+IeW0[23:LNMM5[]EO=J@EZ0
+R3
+R0
+w1789666693
+8input_display.v
+Finput_display.v
+!i122 5
+L0 1 51
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vinput_display_selector
+R1
+!i10b 1
+!s100 XoRJ]eBRRL6[J@_C]fE5S2
+R2
+I4f[Jhj7^mdMI0BURm;m0U0
+R3
+R0
+w1789667073
+8input_display_selector.v
+Finput_display_selector.v
+!i122 5
+L0 1 101
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vinput_storage
+R1
+!i10b 1
+!s100 WfSNJ<3G_HTn<:a4W?1a32
+R2
+IkgfGg6FA0Y0JL2_eL9>;n1
+R3
+R0
+w1789663494
+8input_storage.v
+Finput_storage.v
+!i122 5
+L0 1 83
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vkey_debouncer_dual
+R1
+!i10b 1
+!s100 [@ggcH8SP_87S5>V08FVZ3
+R2
+I^9CjXPjFo@A_ITDX5:i<22
+R3
+R0
+w1789667288
+8key_debouncer_dual.v
+Fkey_debouncer_dual.v
+!i122 5
+L0 1 167
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vmultiplier_8bit
+R1
+!i10b 1
+!s100 =hjX@5d6Y2z2dhB9Yic[n0
+R2
+I_4EURE6[Qg1LT@2P2d`PW3
+R3
+R0
+w1789664938
+8multiplier_8bit.v
+Fmultiplier_8bit.v
+!i122 5
+L0 1 228
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+voperand_builder
+R1
+!i10b 1
+!s100 nmJigWeU9Vj6h?SNOml`l2
+R2
+IP^_5cBmM0_IkJWBW2ZV[g0
+R3
+R0
+w1789663697
+8operand_builder.v
+Foperand_builder.v
+!i122 5
+L0 1 29
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+voperation_encoder
+R1
+!i10b 1
+!s100 1EmX^BX@?HLoOajF_CHFg3
+R2
+Ie4z[E<2bjUKY7dWbAG<:^1
+R3
+R0
+w1789663019
+8operation_encoder.v
+Foperation_encoder.v
+!i122 5
+L0 1 16
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vrange_checker
+R1
+!i10b 1
+!s100 nY7M54;Q<SIT2hE2^EVj;1
+R2
+I9h@2MUg@GcKWE8fKEK8V^2
+R3
+R0
+w1789664542
+8range_checker.v
+Frange_checker.v
+!i122 5
+Z10 L0 1 27
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vregister_4bit
+R1
+!i10b 1
+!s100 9259:ggDX8h3<@4H>0o2U3
+R2
+I2=K5a=MG9Wb;LnnKZAWO[1
+R3
+R0
+w1789662151
+8register_4bit.v
+Fregister_4bit.v
+!i122 5
+L0 1 20
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vresult_display
+R1
+!i10b 1
+!s100 zD3e9KJ@Z>e^@^V161aOT2
+R2
+Ij05?nOnAmU[=TK5An0F@02
+R3
+R0
+w1789666446
+8result_display.v
+Fresult_display.v
+!i122 5
+L0 1 155
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vresult_selector
+R1
+!i10b 1
+!s100 j2h;YXaf[Hhcb277n`B9W1
+R2
+IeQN3;:edE7;bHTjWNG0nz3
+R3
+R0
+w1789665658
+8result_selector.v
+Fresult_selector.v
+!i122 5
+L0 1 172
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vripple_adder_16bit
+R1
+!i10b 1
+!s100 YDNMba7Q[]k;BbHQZk:?I1
+R2
+I1?5X<49OU`ImOzLVz?Pn?1
+R3
+R0
+w1789664729
+8ripple_adder_16bit.v
+Fripple_adder_16bit.v
+!i122 5
+L0 1 142
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vripple_adder_8bit
+R1
+!i10b 1
+!s100 Y4e3la`O=2UkOJdD6B9oi0
+R2
+Ih[Ca3aKQ@dge9aHSDS8C91
+R3
+R0
+w1789658507
+8ripple_adder_8bit.v
+Fripple_adder_8bit.v
+!i122 5
+L0 1 81
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vseven_segment_decoder
+R1
+!i10b 1
+!s100 4>280>o0gG^h;FVk5FFQ52
+R2
+I02BDF:<jN^PbF_dFm6OI^1
+R3
+R0
+w1789661094
+8seven_segment_decoder.v
+Fseven_segment_decoder.v
+!i122 5
+L0 1 168
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vsign_storage
+R1
+!i10b 1
+!s100 21Y^?9F0`QOz>:FMB4CUA2
+R2
+IT1A:i2d=K^I^:iUNc7G`C2
+R3
+R0
+w1789663958
+8sign_storage.v
+Fsign_storage.v
+!i122 5
+L0 1 86
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vsigned_addsub
+R1
+!i10b 1
+!s100 ce_LK:iYkflGlN1dfiAJb1
+R2
+IAX?bA<[Aa?`6RRno3J4JL1
+R3
+R0
+w1789664319
+8signed_addsub.v
+Fsigned_addsub.v
+!i122 5
+L0 1 218
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vsigned_multiplier
+R1
+!i10b 1
+!s100 _F:a>6`1>zc?:O[z_2L580
+R2
+IgdX9gFk2[QP8coLH`Z5M33
+R3
+R0
+w1789665146
+8signed_multiplier.v
+Fsigned_multiplier.v
+!i122 5
+L0 1 119
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vstate_controller
+R1
+!i10b 1
+!s100 1D<CZY8NGhcYi9cV2ni?=0
+R2
+I`eGScAVLIF5;J^dAJcD4f0
+R3
+R0
+w1789662421
+8state_controller.v
+Fstate_controller.v
+!i122 5
+L0 1 107
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vsubtractor_8bit
+R1
+!i10b 1
+!s100 >IGYjMQ1eQEi]BhPk?4bT3
+R2
+I6RfCcl2_O7>oDi[ccUF481
+R3
+R0
+w1789659549
+8subtractor_8bit.v
+Fsubtractor_8bit.v
+!i122 5
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vswitch_encoder
+R1
+!i10b 1
+!s100 oll26AaLKk5XRiNUCzKb83
+R2
+ID0j`E]=d^LdaVh_JHOj0A1
+R3
+R0
+w1789660509
+8switch_encoder.v
+Fswitch_encoder.v
+!i122 5
+L0 1 23
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vtb_arithmetic_core
+!s110 1790256694
+!i10b 1
+!s100 SkNgI5[ZUWPaTkD@Wk2250
+R2
+IHRVGA;DGVITD?9?`jffde3
+R3
+R0
+w1789720962
+8tb_arithmetic_core.v
+Ftb_arithmetic_core.v
+!i122 6
+L0 3 204
+R4
+r1
+!s85 0
+31
+!s108 1790256694.000000
+!s107 tb_arithmetic_core.v|
+!s90 -reportprogress|300|tb_arithmetic_core.v|
+!i113 1
+R8
+vtb_calculator_division
+R1
+!i10b 1
+!s100 j<j4L=`OnTjXUCNEX<B<z3
+R2
+IjC;X1^nmLfjdfOJ@]MCnF1
+R3
+R0
+w1789726252
+8tb_calculator_division.v
+Ftb_calculator_division.v
+!i122 5
+L0 3 186
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vtb_calculator_error
+R1
+!i10b 1
+!s100 4jIS@d>_Xn]n3o=WP7D761
+R2
+I;ECLZmaLRfz5klGTlDWDl3
+R3
+R0
+w1789725182
+8tb_calculator_error.v
+Ftb_calculator_error.v
+!i122 5
+L0 3 108
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vtb_calculator_negative
+R1
+!i10b 1
+!s100 a7^jD^WXbafhIS3U_0HHl2
+R2
+I;I:Ec]7lhkZg@nL>X;>Bf2
+R3
+R0
+w1789724579
+8tb_calculator_negative.v
+Ftb_calculator_negative.v
+!i122 5
+L0 3 133
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vtb_calculator_top
+R1
+!i10b 1
+!s100 I3EX7b@OQOG0YkZHT>Md`2
+R2
+I=SD;5USOiREbMI_?=C3J33
+R3
+R0
+w1789723599
+8tb_calculator_top.v
+Ftb_calculator_top.v
+!i122 5
+L0 3 212
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vtwo_digit_to_binary
+R1
+!i10b 1
+!s100 QZfS<64if9MQoBQO]G7MZ0
+R2
+I5njHUXU>?md@cIJ`<RGMa0
+R3
+R0
+w1789661668
+8two_digit_to_binary.v
+Ftwo_digit_to_binary.v
+!i122 5
+L0 1 48
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8

@@ -1,0 +1,23 @@
+module switch_encoder(
+    input  [9:0] sw,
+    output [3:0] digit,
+    output       valid
+);
+
+or(digit[3],
+   sw[8], sw[9]);
+
+or(digit[2],
+   sw[4], sw[5], sw[6], sw[7]);
+
+or(digit[1],
+   sw[2], sw[3], sw[6], sw[7]);
+
+or(digit[0],
+   sw[1], sw[3], sw[5], sw[7], sw[9]);
+
+or(valid,
+   sw[0], sw[1], sw[2], sw[3], sw[4],
+   sw[5], sw[6], sw[7], sw[8], sw[9]);
+
+endmodule

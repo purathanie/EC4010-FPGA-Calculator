@@ -1,0 +1,5697 @@
+|calculator_top
+MAX10_CLK1_50 => MAX10_CLK1_50.IN8
+KEY[0] => key0_pressed.IN1
+KEY[1] => key1_pressed.IN1
+SW[0] => SW[0].IN2
+SW[1] => SW[1].IN2
+SW[2] => SW[2].IN2
+SW[3] => SW[3].IN2
+SW[4] => SW[4].IN1
+SW[5] => SW[5].IN1
+SW[6] => SW[6].IN1
+SW[7] => SW[7].IN1
+SW[8] => SW[8].IN1
+SW[9] => SW[9].IN1
+LEDR[0] << comb.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[1] << comb.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[2] << comb.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[3] << comb.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[4] << <GND>
+LEDR[5] << <GND>
+LEDR[6] << <GND>
+LEDR[7] << <GND>
+LEDR[8] << <GND>
+LEDR[9] << comb.DB_MAX_OUTPUT_PORT_TYPE
+HEX0[0] << input_display:INPUT_DISPLAYS.hex_ones
+HEX0[1] << input_display:INPUT_DISPLAYS.hex_ones
+HEX0[2] << input_display:INPUT_DISPLAYS.hex_ones
+HEX0[3] << input_display:INPUT_DISPLAYS.hex_ones
+HEX0[4] << input_display:INPUT_DISPLAYS.hex_ones
+HEX0[5] << input_display:INPUT_DISPLAYS.hex_ones
+HEX0[6] << input_display:INPUT_DISPLAYS.hex_ones
+HEX1[0] << input_display:INPUT_DISPLAYS.hex_tens
+HEX1[1] << input_display:INPUT_DISPLAYS.hex_tens
+HEX1[2] << input_display:INPUT_DISPLAYS.hex_tens
+HEX1[3] << input_display:INPUT_DISPLAYS.hex_tens
+HEX1[4] << input_display:INPUT_DISPLAYS.hex_tens
+HEX1[5] << input_display:INPUT_DISPLAYS.hex_tens
+HEX1[6] << input_display:INPUT_DISPLAYS.hex_tens
+HEX2[0] << input_display:INPUT_DISPLAYS.hex_sign
+HEX2[1] << input_display:INPUT_DISPLAYS.hex_sign
+HEX2[2] << input_display:INPUT_DISPLAYS.hex_sign
+HEX2[3] << input_display:INPUT_DISPLAYS.hex_sign
+HEX2[4] << input_display:INPUT_DISPLAYS.hex_sign
+HEX2[5] << input_display:INPUT_DISPLAYS.hex_sign
+HEX2[6] << input_display:INPUT_DISPLAYS.hex_sign
+HEX3[0] << result_display:RESULT_DISPLAYS.hex_ones
+HEX3[1] << result_display:RESULT_DISPLAYS.hex_ones
+HEX3[2] << result_display:RESULT_DISPLAYS.hex_ones
+HEX3[3] << result_display:RESULT_DISPLAYS.hex_ones
+HEX3[4] << result_display:RESULT_DISPLAYS.hex_ones
+HEX3[5] << result_display:RESULT_DISPLAYS.hex_ones
+HEX3[6] << result_display:RESULT_DISPLAYS.hex_ones
+HEX4[0] << result_display:RESULT_DISPLAYS.hex_tens
+HEX4[1] << result_display:RESULT_DISPLAYS.hex_tens
+HEX4[2] << result_display:RESULT_DISPLAYS.hex_tens
+HEX4[3] << result_display:RESULT_DISPLAYS.hex_tens
+HEX4[4] << result_display:RESULT_DISPLAYS.hex_tens
+HEX4[5] << result_display:RESULT_DISPLAYS.hex_tens
+HEX4[6] << result_display:RESULT_DISPLAYS.hex_tens
+HEX5[0] << result_display:RESULT_DISPLAYS.hex_sign
+HEX5[1] << result_display:RESULT_DISPLAYS.hex_sign
+HEX5[2] << result_display:RESULT_DISPLAYS.hex_sign
+HEX5[3] << result_display:RESULT_DISPLAYS.hex_sign
+HEX5[4] << result_display:RESULT_DISPLAYS.hex_sign
+HEX5[5] << result_display:RESULT_DISPLAYS.hex_sign
+HEX5[6] << result_display:RESULT_DISPLAYS.hex_sign
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE
+clk => key1_level~reg0.CLK
+clk => key0_level~reg0.CLK
+clk => key1_hist[0].CLK
+clk => key1_hist[1].CLK
+clk => key1_hist[2].CLK
+clk => key0_hist[0].CLK
+clk => key0_hist[1].CLK
+clk => key0_hist[2].CLK
+clk => sample_counter[0].CLK
+clk => sample_counter[1].CLK
+clk => sample_counter[2].CLK
+clk => sample_counter[3].CLK
+clk => sample_counter[4].CLK
+clk => sample_counter[5].CLK
+clk => sample_counter[6].CLK
+clk => sample_counter[7].CLK
+clk => sample_counter[8].CLK
+clk => sample_counter[9].CLK
+clk => sample_counter[10].CLK
+clk => sample_counter[11].CLK
+clk => sample_counter[12].CLK
+clk => sample_counter[13].CLK
+clk => sample_counter[14].CLK
+clk => sample_counter[15].CLK
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => sample_counter.OUTPUTSELECT
+reset => key0_hist.OUTPUTSELECT
+reset => key0_hist.OUTPUTSELECT
+reset => key0_hist.OUTPUTSELECT
+reset => key1_hist.OUTPUTSELECT
+reset => key1_hist.OUTPUTSELECT
+reset => key1_hist.OUTPUTSELECT
+reset => key0_level.OUTPUTSELECT
+reset => key1_level.OUTPUTSELECT
+key0_raw => WideAnd1.IN3
+key0_raw => key0_hist.DATAB
+key0_raw => WideAnd3.IN3
+key1_raw => WideAnd2.IN3
+key1_raw => key1_hist.DATAB
+key1_raw => WideAnd4.IN3
+key0_level <= key0_level~reg0.DB_MAX_OUTPUT_PORT_TYPE
+key1_level <= key1_level~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|button_pulse:ENTER_BUTTON
+clk => button_d.CLK
+reset => button_d.OUTPUTSELECT
+button => comb.IN1
+button => button_d.DATAA
+pulse <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|button_pulse:SIGN_BUTTON
+clk => button_d.CLK
+reset => button_d.OUTPUTSELECT
+button => comb.IN1
+button => button_d.DATAA
+pulse <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|switch_encoder:DIGIT_ENCODER
+sw[0] => WideOr3.IN0
+sw[1] => WideOr2.IN0
+sw[1] => WideOr3.IN1
+sw[2] => WideOr1.IN0
+sw[2] => WideOr3.IN2
+sw[3] => WideOr1.IN1
+sw[3] => WideOr2.IN1
+sw[3] => WideOr3.IN3
+sw[4] => WideOr0.IN0
+sw[4] => WideOr3.IN4
+sw[5] => WideOr0.IN1
+sw[5] => WideOr2.IN2
+sw[5] => WideOr3.IN5
+sw[6] => WideOr0.IN2
+sw[6] => WideOr1.IN2
+sw[6] => WideOr3.IN6
+sw[7] => WideOr0.IN3
+sw[7] => WideOr1.IN3
+sw[7] => WideOr2.IN3
+sw[7] => WideOr3.IN7
+sw[8] => comb.IN0
+sw[8] => WideOr3.IN8
+sw[9] => comb.IN1
+sw[9] => WideOr2.IN4
+sw[9] => WideOr3.IN9
+digit[0] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+digit[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+digit[2] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+digit[3] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+valid <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operation_encoder:OP_ENCODER
+sw[0] => WideOr0.IN0
+sw[1] => comb.IN0
+sw[1] => WideOr0.IN1
+sw[2] => comb.IN0
+sw[2] => WideOr0.IN2
+sw[3] => comb.IN1
+sw[3] => comb.IN1
+sw[3] => WideOr0.IN3
+operation[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+operation[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+valid <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|state_controller:STATE_MACHINE
+clk => state[0]~reg0.CLK
+clk => state[1]~reg0.CLK
+clk => state[2]~reg0.CLK
+reset => state.OUTPUTSELECT
+reset => state.OUTPUTSELECT
+reset => state.OUTPUTSELECT
+advance => state.OUTPUTSELECT
+advance => state.OUTPUTSELECT
+advance => state.OUTPUTSELECT
+state[0] <= state[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+state[1] <= state[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+state[2] <= state[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+state_a_tens <= WideAnd0.DB_MAX_OUTPUT_PORT_TYPE
+state_a_ones <= WideAnd1.DB_MAX_OUTPUT_PORT_TYPE
+state_operation <= WideAnd2.DB_MAX_OUTPUT_PORT_TYPE
+state_b_tens <= WideAnd3.DB_MAX_OUTPUT_PORT_TYPE
+state_b_ones <= WideAnd4.DB_MAX_OUTPUT_PORT_TYPE
+state_result <= WideAnd5.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|control_logic:CONTROLLER
+clk => div_start~reg0.CLK
+reset => div_start.OUTPUTSELECT
+enter_pulse => comb.IN1
+digit_valid => digit_ok.IN1
+operation_valid => operation_ok.IN0
+state_a_tens => WideOr0.IN0
+state_a_tens => comb.IN1
+state_a_ones => WideOr0.IN1
+state_a_ones => comb.IN1
+state_operation => operation_ok.IN1
+state_operation => comb.IN1
+state_b_tens => WideOr0.IN2
+state_b_tens => comb.IN1
+state_b_ones => WideOr0.IN3
+state_b_ones => comb.IN1
+state_result => WideOr1.IN2
+operation[0] => operation_is_div.IN0
+operation[1] => operation_is_div.IN1
+state_advance <= comb.DB_MAX_OUTPUT_PORT_TYPE
+load_a_tens <= comb.DB_MAX_OUTPUT_PORT_TYPE
+load_a_ones <= comb.DB_MAX_OUTPUT_PORT_TYPE
+load_operation <= comb.DB_MAX_OUTPUT_PORT_TYPE
+load_b_tens <= comb.DB_MAX_OUTPUT_PORT_TYPE
+load_b_ones <= comb.DB_MAX_OUTPUT_PORT_TYPE
+div_start <= div_start~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_storage:INPUT_MEMORY
+clk => clk.IN4
+reset => reset.IN4
+digit_in[0] => digit_in[0].IN4
+digit_in[1] => digit_in[1].IN4
+digit_in[2] => digit_in[2].IN4
+digit_in[3] => digit_in[3].IN4
+operation_in[0] => operation_reg.DATAB
+operation_in[1] => operation_reg.DATAB
+load_a_tens => load_a_tens.IN1
+load_a_ones => load_a_ones.IN1
+load_operation => operation_reg.OUTPUTSELECT
+load_operation => operation_reg.OUTPUTSELECT
+load_b_tens => load_b_tens.IN1
+load_b_ones => load_b_ones.IN1
+a_tens[0] <= register_4bit:REG_A_TENS.q
+a_tens[1] <= register_4bit:REG_A_TENS.q
+a_tens[2] <= register_4bit:REG_A_TENS.q
+a_tens[3] <= register_4bit:REG_A_TENS.q
+a_ones[0] <= register_4bit:REG_A_ONES.q
+a_ones[1] <= register_4bit:REG_A_ONES.q
+a_ones[2] <= register_4bit:REG_A_ONES.q
+a_ones[3] <= register_4bit:REG_A_ONES.q
+operation[0] <= operation_reg[0].DB_MAX_OUTPUT_PORT_TYPE
+operation[1] <= operation_reg[1].DB_MAX_OUTPUT_PORT_TYPE
+b_tens[0] <= register_4bit:REG_B_TENS.q
+b_tens[1] <= register_4bit:REG_B_TENS.q
+b_tens[2] <= register_4bit:REG_B_TENS.q
+b_tens[3] <= register_4bit:REG_B_TENS.q
+b_ones[0] <= register_4bit:REG_B_ONES.q
+b_ones[1] <= register_4bit:REG_B_ONES.q
+b_ones[2] <= register_4bit:REG_B_ONES.q
+b_ones[3] <= register_4bit:REG_B_ONES.q
+
+
+|calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_A_TENS
+clk => q[0]~reg0.CLK
+clk => q[1]~reg0.CLK
+clk => q[2]~reg0.CLK
+clk => q[3]~reg0.CLK
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+d[0] => q.DATAB
+d[1] => q.DATAB
+d[2] => q.DATAB
+d[3] => q.DATAB
+q[0] <= q[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= q[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[2] <= q[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[3] <= q[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_A_ONES
+clk => q[0]~reg0.CLK
+clk => q[1]~reg0.CLK
+clk => q[2]~reg0.CLK
+clk => q[3]~reg0.CLK
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+d[0] => q.DATAB
+d[1] => q.DATAB
+d[2] => q.DATAB
+d[3] => q.DATAB
+q[0] <= q[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= q[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[2] <= q[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[3] <= q[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_B_TENS
+clk => q[0]~reg0.CLK
+clk => q[1]~reg0.CLK
+clk => q[2]~reg0.CLK
+clk => q[3]~reg0.CLK
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+d[0] => q.DATAB
+d[1] => q.DATAB
+d[2] => q.DATAB
+d[3] => q.DATAB
+q[0] <= q[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= q[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[2] <= q[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[3] <= q[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_B_ONES
+clk => q[0]~reg0.CLK
+clk => q[1]~reg0.CLK
+clk => q[2]~reg0.CLK
+clk => q[3]~reg0.CLK
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+reset => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+load => q.OUTPUTSELECT
+d[0] => q.DATAB
+d[1] => q.DATAB
+d[2] => q.DATAB
+d[3] => q.DATAB
+q[0] <= q[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= q[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[2] <= q[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[3] <= q[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|sign_storage:SIGN_MEMORY
+clk => b_sign~reg0.CLK
+clk => a_sign~reg0.CLK
+reset => a_sign.OUTPUTSELECT
+reset => b_sign.OUTPUTSELECT
+sign_pulse => toggle_a.IN1
+sign_pulse => toggle_b.IN1
+state_a_tens => a_input_state.IN0
+state_a_ones => a_input_state.IN1
+state_b_tens => b_input_state.IN0
+state_b_ones => b_input_state.IN1
+a_sign <= a_sign~reg0.DB_MAX_OUTPUT_PORT_TYPE
+b_sign <= b_sign~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS
+a_tens[0] => a_tens[0].IN1
+a_tens[1] => a_tens[1].IN1
+a_tens[2] => a_tens[2].IN1
+a_tens[3] => a_tens[3].IN1
+a_ones[0] => a_ones[0].IN1
+a_ones[1] => a_ones[1].IN1
+a_ones[2] => a_ones[2].IN1
+a_ones[3] => a_ones[3].IN1
+b_tens[0] => b_tens[0].IN1
+b_tens[1] => b_tens[1].IN1
+b_tens[2] => b_tens[2].IN1
+b_tens[3] => b_tens[3].IN1
+b_ones[0] => b_ones[0].IN1
+b_ones[1] => b_ones[1].IN1
+b_ones[2] => b_ones[2].IN1
+b_ones[3] => b_ones[3].IN1
+a_value[0] <= two_digit_to_binary:BUILD_A.number
+a_value[1] <= two_digit_to_binary:BUILD_A.number
+a_value[2] <= two_digit_to_binary:BUILD_A.number
+a_value[3] <= two_digit_to_binary:BUILD_A.number
+a_value[4] <= two_digit_to_binary:BUILD_A.number
+a_value[5] <= two_digit_to_binary:BUILD_A.number
+a_value[6] <= two_digit_to_binary:BUILD_A.number
+a_value[7] <= two_digit_to_binary:BUILD_A.number
+b_value[0] <= two_digit_to_binary:BUILD_B.number
+b_value[1] <= two_digit_to_binary:BUILD_B.number
+b_value[2] <= two_digit_to_binary:BUILD_B.number
+b_value[3] <= two_digit_to_binary:BUILD_B.number
+b_value[4] <= two_digit_to_binary:BUILD_B.number
+b_value[5] <= two_digit_to_binary:BUILD_B.number
+b_value[6] <= two_digit_to_binary:BUILD_B.number
+b_value[7] <= two_digit_to_binary:BUILD_B.number
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A
+tens[0] => tens_x2[1].IN2
+tens[1] => tens_x2[2].IN2
+tens[2] => tens_x2[3].IN2
+tens[3] => tens_x2[4].IN2
+ones[0] => ones_ext[0].IN1
+ones[1] => ones_ext[1].IN1
+ones[2] => ones_ext[2].IN1
+ones[3] => ones_ext[3].IN1
+number[0] <= ripple_adder_8bit:ADD_ONES.sum
+number[1] <= ripple_adder_8bit:ADD_ONES.sum
+number[2] <= ripple_adder_8bit:ADD_ONES.sum
+number[3] <= ripple_adder_8bit:ADD_ONES.sum
+number[4] <= ripple_adder_8bit:ADD_ONES.sum
+number[5] <= ripple_adder_8bit:ADD_ONES.sum
+number[6] <= ripple_adder_8bit:ADD_ONES.sum
+number[7] <= ripple_adder_8bit:ADD_ONES.sum
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B
+tens[0] => tens_x2[1].IN2
+tens[1] => tens_x2[2].IN2
+tens[2] => tens_x2[3].IN2
+tens[3] => tens_x2[4].IN2
+ones[0] => ones_ext[0].IN1
+ones[1] => ones_ext[1].IN1
+ones[2] => ones_ext[2].IN1
+ones[3] => ones_ext[3].IN1
+number[0] <= ripple_adder_8bit:ADD_ONES.sum
+number[1] <= ripple_adder_8bit:ADD_ONES.sum
+number[2] <= ripple_adder_8bit:ADD_ONES.sum
+number[3] <= ripple_adder_8bit:ADD_ONES.sum
+number[4] <= ripple_adder_8bit:ADD_ONES.sum
+number[5] <= ripple_adder_8bit:ADD_ONES.sum
+number[6] <= ripple_adder_8bit:ADD_ONES.sum
+number[7] <= ripple_adder_8bit:ADD_ONES.sum
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC
+clk => clk.IN1
+reset => reset.IN1
+div_start => div_start.IN1
+a_value[0] => a_value[0].IN4
+a_value[1] => a_value[1].IN4
+a_value[2] => a_value[2].IN4
+a_value[3] => a_value[3].IN4
+a_value[4] => a_value[4].IN4
+a_value[5] => a_value[5].IN4
+a_value[6] => a_value[6].IN4
+a_value[7] => a_value[7].IN4
+b_value[0] => b_value[0].IN4
+b_value[1] => b_value[1].IN4
+b_value[2] => b_value[2].IN4
+b_value[3] => b_value[3].IN4
+b_value[4] => b_value[4].IN4
+b_value[5] => b_value[5].IN4
+b_value[6] => b_value[6].IN4
+b_value[7] => b_value[7].IN4
+a_sign => a_sign.IN4
+b_sign => b_sign.IN4
+operation[0] => operation[0].IN1
+operation[1] => operation[1].IN1
+result_mag[0] <= result_selector:RESULT_MUX.result_mag
+result_mag[1] <= result_selector:RESULT_MUX.result_mag
+result_mag[2] <= result_selector:RESULT_MUX.result_mag
+result_mag[3] <= result_selector:RESULT_MUX.result_mag
+result_mag[4] <= result_selector:RESULT_MUX.result_mag
+result_mag[5] <= result_selector:RESULT_MUX.result_mag
+result_mag[6] <= result_selector:RESULT_MUX.result_mag
+result_mag[7] <= result_selector:RESULT_MUX.result_mag
+result_sign <= result_selector:RESULT_MUX.result_sign
+result_error <= result_selector:RESULT_MUX.result_error
+div_done <= divider_8bit:DIV_UNIT.done
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT
+a_value[0] => a_value[0].IN4
+a_value[1] => a_value[1].IN4
+a_value[2] => a_value[2].IN4
+a_value[3] => a_value[3].IN4
+a_value[4] => a_value[4].IN4
+a_value[5] => a_value[5].IN4
+a_value[6] => a_value[6].IN4
+a_value[7] => a_value[7].IN4
+b_value[0] => b_value[0].IN4
+b_value[1] => b_value[1].IN4
+b_value[2] => b_value[2].IN4
+b_value[3] => b_value[3].IN4
+b_value[4] => b_value[4].IN4
+b_value[5] => b_value[5].IN4
+b_value[6] => b_value[6].IN4
+b_value[7] => b_value[7].IN4
+a_sign => same_sign.IN1
+a_sign => diff_sign.IN1
+a_sign => sign_same.IN1
+a_sign => WideAnd16.IN2
+b_sign => b_eff_sign.IN0
+sub_mode => b_eff_sign.IN1
+result_mag[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[7] <= WideOr7.DB_MAX_OUTPUT_PORT_TYPE
+result_sign <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|comparator_8bit:CMP
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b_inv[0].IN1
+b[1] => b_inv[1].IN1
+b[2] => b_inv[2].IN1
+b[3] => b_inv[3].IN1
+b[4] => b_inv[4].IN1
+b[5] => b_inv[5].IN1
+b[6] => b_inv[6].IN1
+b[7] => b_inv[7].IN1
+diff[0] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[1] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[2] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[3] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[4] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[5] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[6] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[7] <= ripple_adder_8bit:SUB_ADDER.sum
+cout <= ripple_adder_8bit:SUB_ADDER.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b_inv[0].IN1
+b[1] => b_inv[1].IN1
+b[2] => b_inv[2].IN1
+b[3] => b_inv[3].IN1
+b[4] => b_inv[4].IN1
+b[5] => b_inv[5].IN1
+b[6] => b_inv[6].IN1
+b[7] => b_inv[7].IN1
+diff[0] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[1] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[2] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[3] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[4] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[5] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[6] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[7] <= ripple_adder_8bit:SUB_ADDER.sum
+cout <= ripple_adder_8bit:SUB_ADDER.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|range_checker:ADD_RANGE
+magnitude[0] => magnitude[0].IN1
+magnitude[1] => magnitude[1].IN1
+magnitude[2] => magnitude[2].IN1
+magnitude[3] => magnitude[3].IN1
+magnitude[4] => magnitude[4].IN1
+magnitude[5] => magnitude[5].IN1
+magnitude[6] => magnitude[6].IN1
+magnitude[7] => magnitude[7].IN1
+out_of_range <= comparator_8bit:RANGE_CMP.greater
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|range_checker:ADD_RANGE|comparator_8bit:RANGE_CMP
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT
+a_value[0] => a_value[0].IN4
+a_value[1] => a_value[1].IN4
+a_value[2] => a_value[2].IN4
+a_value[3] => a_value[3].IN4
+a_value[4] => a_value[4].IN4
+a_value[5] => a_value[5].IN4
+a_value[6] => a_value[6].IN4
+a_value[7] => a_value[7].IN4
+b_value[0] => b_value[0].IN4
+b_value[1] => b_value[1].IN4
+b_value[2] => b_value[2].IN4
+b_value[3] => b_value[3].IN4
+b_value[4] => b_value[4].IN4
+b_value[5] => b_value[5].IN4
+b_value[6] => b_value[6].IN4
+b_value[7] => b_value[7].IN4
+a_sign => same_sign.IN1
+a_sign => diff_sign.IN1
+a_sign => sign_same.IN1
+a_sign => WideAnd16.IN2
+b_sign => b_eff_sign.IN0
+sub_mode => b_eff_sign.IN1
+result_mag[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[7] <= WideOr7.DB_MAX_OUTPUT_PORT_TYPE
+result_sign <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|comparator_8bit:CMP
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b_inv[0].IN1
+b[1] => b_inv[1].IN1
+b[2] => b_inv[2].IN1
+b[3] => b_inv[3].IN1
+b[4] => b_inv[4].IN1
+b[5] => b_inv[5].IN1
+b[6] => b_inv[6].IN1
+b[7] => b_inv[7].IN1
+diff[0] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[1] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[2] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[3] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[4] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[5] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[6] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[7] <= ripple_adder_8bit:SUB_ADDER.sum
+cout <= ripple_adder_8bit:SUB_ADDER.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b_inv[0].IN1
+b[1] => b_inv[1].IN1
+b[2] => b_inv[2].IN1
+b[3] => b_inv[3].IN1
+b[4] => b_inv[4].IN1
+b[5] => b_inv[5].IN1
+b[6] => b_inv[6].IN1
+b[7] => b_inv[7].IN1
+diff[0] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[1] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[2] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[3] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[4] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[5] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[6] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[7] <= ripple_adder_8bit:SUB_ADDER.sum
+cout <= ripple_adder_8bit:SUB_ADDER.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|range_checker:SUB_RANGE
+magnitude[0] => magnitude[0].IN1
+magnitude[1] => magnitude[1].IN1
+magnitude[2] => magnitude[2].IN1
+magnitude[3] => magnitude[3].IN1
+magnitude[4] => magnitude[4].IN1
+magnitude[5] => magnitude[5].IN1
+magnitude[6] => magnitude[6].IN1
+magnitude[7] => magnitude[7].IN1
+out_of_range <= comparator_8bit:RANGE_CMP.greater
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|range_checker:SUB_RANGE|comparator_8bit:RANGE_CMP
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT
+a_value[0] => a_value[0].IN1
+a_value[1] => a_value[1].IN1
+a_value[2] => a_value[2].IN1
+a_value[3] => a_value[3].IN1
+a_value[4] => a_value[4].IN1
+a_value[5] => a_value[5].IN1
+a_value[6] => a_value[6].IN1
+a_value[7] => a_value[7].IN1
+b_value[0] => b_value[0].IN1
+b_value[1] => b_value[1].IN1
+b_value[2] => b_value[2].IN1
+b_value[3] => b_value[3].IN1
+b_value[4] => b_value[4].IN1
+b_value[5] => b_value[5].IN1
+b_value[6] => b_value[6].IN1
+b_value[7] => b_value[7].IN1
+a_sign => raw_sign.IN0
+b_sign => raw_sign.IN1
+result_mag[0] <= product[0].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[1] <= product[1].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[2] <= product[2].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[3] <= product[3].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[4] <= product[4].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[5] <= product[5].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[6] <= product[6].DB_MAX_OUTPUT_PORT_TYPE
+result_mag[7] <= product[7].DB_MAX_OUTPUT_PORT_TYPE
+result_sign <= comb.DB_MAX_OUTPUT_PORT_TYPE
+out_of_range <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[0] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[1] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[2] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[3] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[4] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[5] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[6] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+a[7] => comb.IN0
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[0] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[1] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[2] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[3] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[4] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[5] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[6] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+b[7] => comb.IN1
+product[0] <= ripple_adder_16bit:ADD7.sum
+product[1] <= ripple_adder_16bit:ADD7.sum
+product[2] <= ripple_adder_16bit:ADD7.sum
+product[3] <= ripple_adder_16bit:ADD7.sum
+product[4] <= ripple_adder_16bit:ADD7.sum
+product[5] <= ripple_adder_16bit:ADD7.sum
+product[6] <= ripple_adder_16bit:ADD7.sum
+product[7] <= ripple_adder_16bit:ADD7.sum
+product[8] <= ripple_adder_16bit:ADD7.sum
+product[9] <= ripple_adder_16bit:ADD7.sum
+product[10] <= ripple_adder_16bit:ADD7.sum
+product[11] <= ripple_adder_16bit:ADD7.sum
+product[12] <= ripple_adder_16bit:ADD7.sum
+product[13] <= ripple_adder_16bit:ADD7.sum
+product[14] <= ripple_adder_16bit:ADD7.sum
+product[15] <= ripple_adder_16bit:ADD7.sum
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+a[8] => a[8].IN1
+a[9] => a[9].IN1
+a[10] => a[10].IN1
+a[11] => a[11].IN1
+a[12] => a[12].IN1
+a[13] => a[13].IN1
+a[14] => a[14].IN1
+a[15] => a[15].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+b[8] => b[8].IN1
+b[9] => b[9].IN1
+b[10] => b[10].IN1
+b[11] => b[11].IN1
+b[12] => b[12].IN1
+b[13] => b[13].IN1
+b[14] => b[14].IN1
+b[15] => b[15].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+sum[8] <= full_adder:FA8.sum
+sum[9] <= full_adder:FA9.sum
+sum[10] <= full_adder:FA10.sum
+sum[11] <= full_adder:FA11.sum
+sum[12] <= full_adder:FA12.sum
+sum[13] <= full_adder:FA13.sum
+sum[14] <= full_adder:FA14.sum
+sum[15] <= full_adder:FA15.sum
+cout <= full_adder:FA15.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA8
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA9
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA10
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA11
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA12
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA13
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA14
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA15
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|comparator_8bit:RANGE_LOW
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT
+clk => divide_by_zero~reg0.CLK
+clk => quotient_reg[0].CLK
+clk => quotient_reg[1].CLK
+clk => quotient_reg[2].CLK
+clk => quotient_reg[3].CLK
+clk => quotient_reg[4].CLK
+clk => quotient_reg[5].CLK
+clk => quotient_reg[6].CLK
+clk => quotient_reg[7].CLK
+clk => remainder_reg[0].CLK
+clk => remainder_reg[1].CLK
+clk => remainder_reg[2].CLK
+clk => remainder_reg[3].CLK
+clk => remainder_reg[4].CLK
+clk => remainder_reg[5].CLK
+clk => remainder_reg[6].CLK
+clk => remainder_reg[7].CLK
+clk => state[0].CLK
+clk => state[1].CLK
+reset => state.OUTPUTSELECT
+reset => state.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => remainder_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => quotient_reg.OUTPUTSELECT
+reset => divide_by_zero.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => remainder_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => quotient_reg.OUTPUTSELECT
+start => divide_by_zero.OUTPUTSELECT
+start => state.OUTPUTSELECT
+start => state.OUTPUTSELECT
+start => state.OUTPUTSELECT
+start => state.OUTPUTSELECT
+dividend[0] => remainder_reg.DATAB
+dividend[1] => remainder_reg.DATAB
+dividend[2] => remainder_reg.DATAB
+dividend[3] => remainder_reg.DATAB
+dividend[4] => remainder_reg.DATAB
+dividend[5] => remainder_reg.DATAB
+dividend[6] => remainder_reg.DATAB
+dividend[7] => remainder_reg.DATAB
+divisor[0] => divisor[0].IN2
+divisor[1] => divisor[1].IN2
+divisor[2] => divisor[2].IN2
+divisor[3] => divisor[3].IN2
+divisor[4] => divisor[4].IN2
+divisor[5] => divisor[5].IN2
+divisor[6] => divisor[6].IN2
+divisor[7] => divisor[7].IN2
+dividend_sign => raw_sign.IN0
+divisor_sign => raw_sign.IN1
+quotient[0] <= quotient_reg[0].DB_MAX_OUTPUT_PORT_TYPE
+quotient[1] <= quotient_reg[1].DB_MAX_OUTPUT_PORT_TYPE
+quotient[2] <= quotient_reg[2].DB_MAX_OUTPUT_PORT_TYPE
+quotient[3] <= quotient_reg[3].DB_MAX_OUTPUT_PORT_TYPE
+quotient[4] <= quotient_reg[4].DB_MAX_OUTPUT_PORT_TYPE
+quotient[5] <= quotient_reg[5].DB_MAX_OUTPUT_PORT_TYPE
+quotient[6] <= quotient_reg[6].DB_MAX_OUTPUT_PORT_TYPE
+quotient[7] <= quotient_reg[7].DB_MAX_OUTPUT_PORT_TYPE
+result_sign <= comb.DB_MAX_OUTPUT_PORT_TYPE
+divide_by_zero <= divide_by_zero~reg0.DB_MAX_OUTPUT_PORT_TYPE
+done <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|comparator_8bit:DIV_CMP
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b_inv[0].IN1
+b[1] => b_inv[1].IN1
+b[2] => b_inv[2].IN1
+b[3] => b_inv[3].IN1
+b[4] => b_inv[4].IN1
+b[5] => b_inv[5].IN1
+b[6] => b_inv[6].IN1
+b[7] => b_inv[7].IN1
+diff[0] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[1] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[2] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[3] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[4] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[5] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[6] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[7] <= ripple_adder_8bit:SUB_ADDER.sum
+cout <= ripple_adder_8bit:SUB_ADDER.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|arithmetic_core:ARITHMETIC|result_selector:RESULT_MUX
+operation[0] => sel_sub.IN0
+operation[0] => sel_div.IN0
+operation[0] => sel_add.IN0
+operation[0] => sel_mul.IN0
+operation[1] => sel_mul.IN1
+operation[1] => sel_div.IN1
+operation[1] => sel_add.IN1
+operation[1] => sel_sub.IN1
+add_mag[0] => add_sel[0].IN1
+add_mag[1] => add_sel[1].IN1
+add_mag[2] => add_sel[2].IN1
+add_mag[3] => add_sel[3].IN1
+add_mag[4] => add_sel[4].IN1
+add_mag[5] => add_sel[5].IN1
+add_mag[6] => add_sel[6].IN1
+add_mag[7] => add_sel[7].IN1
+add_sign => add_sign_sel.IN1
+add_error => add_error_sel.IN1
+sub_mag[0] => sub_sel[0].IN1
+sub_mag[1] => sub_sel[1].IN1
+sub_mag[2] => sub_sel[2].IN1
+sub_mag[3] => sub_sel[3].IN1
+sub_mag[4] => sub_sel[4].IN1
+sub_mag[5] => sub_sel[5].IN1
+sub_mag[6] => sub_sel[6].IN1
+sub_mag[7] => sub_sel[7].IN1
+sub_sign => sub_sign_sel.IN1
+sub_error => sub_error_sel.IN1
+mul_mag[0] => mul_sel[0].IN1
+mul_mag[1] => mul_sel[1].IN1
+mul_mag[2] => mul_sel[2].IN1
+mul_mag[3] => mul_sel[3].IN1
+mul_mag[4] => mul_sel[4].IN1
+mul_mag[5] => mul_sel[5].IN1
+mul_mag[6] => mul_sel[6].IN1
+mul_mag[7] => mul_sel[7].IN1
+mul_sign => mul_sign_sel.IN1
+mul_error => mul_error_sel.IN1
+div_mag[0] => div_sel[0].IN1
+div_mag[1] => div_sel[1].IN1
+div_mag[2] => div_sel[2].IN1
+div_mag[3] => div_sel[3].IN1
+div_mag[4] => div_sel[4].IN1
+div_mag[5] => div_sel[5].IN1
+div_mag[6] => div_sel[6].IN1
+div_mag[7] => div_sel[7].IN1
+div_sign => div_sign_sel.IN1
+div_error => div_error_sel.IN1
+result_mag[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+result_mag[7] <= WideOr7.DB_MAX_OUTPUT_PORT_TYPE
+result_sign <= WideOr8.DB_MAX_OUTPUT_PORT_TYPE
+result_error <= WideOr9.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_display_selector:INPUT_SELECT
+a_tens[0] => a_tens_sel[0].IN1
+a_tens[1] => a_tens_sel[1].IN1
+a_tens[2] => a_tens_sel[2].IN1
+a_tens[3] => a_tens_sel[3].IN1
+a_ones[0] => a_ones_sel[0].IN1
+a_ones[1] => a_ones_sel[1].IN1
+a_ones[2] => a_ones_sel[2].IN1
+a_ones[3] => a_ones_sel[3].IN1
+a_sign => a_sign_sel.IN1
+b_tens[0] => b_tens_sel[0].IN1
+b_tens[1] => b_tens_sel[1].IN1
+b_tens[2] => b_tens_sel[2].IN1
+b_tens[3] => b_tens_sel[3].IN1
+b_ones[0] => b_ones_sel[0].IN1
+b_ones[1] => b_ones_sel[1].IN1
+b_ones[2] => b_ones_sel[2].IN1
+b_ones[3] => b_ones_sel[3].IN1
+b_sign => b_sign_sel.IN1
+state_b_tens => WideOr0.IN0
+state_b_ones => WideOr0.IN1
+state_result => WideOr0.IN2
+display_tens[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_tens[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_tens[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_tens[3] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_ones[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_ones[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_ones[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_ones[3] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+display_sign <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_display:INPUT_DISPLAYS
+tens[0] => tens[0].IN1
+tens[1] => tens[1].IN1
+tens[2] => tens[2].IN1
+tens[3] => tens[3].IN1
+ones[0] => ones[0].IN1
+ones[1] => ones[1].IN1
+ones[2] => ones[2].IN1
+ones[3] => ones[3].IN1
+sign => hex_sign[6].DATAIN
+hex_sign[0] <= <VCC>
+hex_sign[1] <= <VCC>
+hex_sign[2] <= <VCC>
+hex_sign[3] <= <VCC>
+hex_sign[4] <= <VCC>
+hex_sign[5] <= <VCC>
+hex_sign[6] <= sign.DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[0] <= seven_segment_decoder:INPUT_TENS.seg
+hex_tens[1] <= seven_segment_decoder:INPUT_TENS.seg
+hex_tens[2] <= seven_segment_decoder:INPUT_TENS.seg
+hex_tens[3] <= seven_segment_decoder:INPUT_TENS.seg
+hex_tens[4] <= seven_segment_decoder:INPUT_TENS.seg
+hex_tens[5] <= seven_segment_decoder:INPUT_TENS.seg
+hex_tens[6] <= seven_segment_decoder:INPUT_TENS.seg
+hex_ones[0] <= seven_segment_decoder:INPUT_ONES.seg
+hex_ones[1] <= seven_segment_decoder:INPUT_ONES.seg
+hex_ones[2] <= seven_segment_decoder:INPUT_ONES.seg
+hex_ones[3] <= seven_segment_decoder:INPUT_ONES.seg
+hex_ones[4] <= seven_segment_decoder:INPUT_ONES.seg
+hex_ones[5] <= seven_segment_decoder:INPUT_ONES.seg
+hex_ones[6] <= seven_segment_decoder:INPUT_ONES.seg
+
+
+|calculator_top|input_display:INPUT_DISPLAYS|seven_segment_decoder:INPUT_TENS
+digit[0] => WideAnd1.IN0
+digit[0] => WideAnd3.IN0
+digit[0] => WideAnd5.IN0
+digit[0] => WideAnd7.IN0
+digit[0] => WideAnd9.IN0
+digit[0] => WideAnd0.IN0
+digit[0] => WideAnd2.IN0
+digit[0] => WideAnd4.IN0
+digit[0] => WideAnd6.IN0
+digit[0] => WideAnd8.IN0
+digit[1] => WideAnd2.IN1
+digit[1] => WideAnd3.IN1
+digit[1] => WideAnd6.IN1
+digit[1] => WideAnd7.IN1
+digit[1] => WideAnd0.IN1
+digit[1] => WideAnd1.IN1
+digit[1] => WideAnd4.IN1
+digit[1] => WideAnd5.IN1
+digit[1] => WideAnd8.IN1
+digit[1] => WideAnd9.IN1
+digit[2] => WideAnd4.IN2
+digit[2] => WideAnd5.IN2
+digit[2] => WideAnd6.IN2
+digit[2] => WideAnd7.IN2
+digit[2] => WideAnd0.IN2
+digit[2] => WideAnd1.IN2
+digit[2] => WideAnd2.IN2
+digit[2] => WideAnd3.IN2
+digit[2] => WideAnd8.IN2
+digit[2] => WideAnd9.IN2
+digit[3] => WideAnd8.IN3
+digit[3] => WideAnd9.IN3
+digit[3] => WideAnd0.IN3
+digit[3] => WideAnd1.IN3
+digit[3] => WideAnd2.IN3
+digit[3] => WideAnd3.IN3
+digit[3] => WideAnd4.IN3
+digit[3] => WideAnd5.IN3
+digit[3] => WideAnd6.IN3
+digit[3] => WideAnd7.IN3
+seg[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|input_display:INPUT_DISPLAYS|seven_segment_decoder:INPUT_ONES
+digit[0] => WideAnd1.IN0
+digit[0] => WideAnd3.IN0
+digit[0] => WideAnd5.IN0
+digit[0] => WideAnd7.IN0
+digit[0] => WideAnd9.IN0
+digit[0] => WideAnd0.IN0
+digit[0] => WideAnd2.IN0
+digit[0] => WideAnd4.IN0
+digit[0] => WideAnd6.IN0
+digit[0] => WideAnd8.IN0
+digit[1] => WideAnd2.IN1
+digit[1] => WideAnd3.IN1
+digit[1] => WideAnd6.IN1
+digit[1] => WideAnd7.IN1
+digit[1] => WideAnd0.IN1
+digit[1] => WideAnd1.IN1
+digit[1] => WideAnd4.IN1
+digit[1] => WideAnd5.IN1
+digit[1] => WideAnd8.IN1
+digit[1] => WideAnd9.IN1
+digit[2] => WideAnd4.IN2
+digit[2] => WideAnd5.IN2
+digit[2] => WideAnd6.IN2
+digit[2] => WideAnd7.IN2
+digit[2] => WideAnd0.IN2
+digit[2] => WideAnd1.IN2
+digit[2] => WideAnd2.IN2
+digit[2] => WideAnd3.IN2
+digit[2] => WideAnd8.IN2
+digit[2] => WideAnd9.IN2
+digit[3] => WideAnd8.IN3
+digit[3] => WideAnd9.IN3
+digit[3] => WideAnd0.IN3
+digit[3] => WideAnd1.IN3
+digit[3] => WideAnd2.IN3
+digit[3] => WideAnd3.IN3
+digit[3] => WideAnd4.IN3
+digit[3] => WideAnd5.IN3
+digit[3] => WideAnd6.IN3
+digit[3] => WideAnd7.IN3
+seg[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS
+magnitude[0] => magnitude[0].IN1
+magnitude[1] => magnitude[1].IN1
+magnitude[2] => magnitude[2].IN1
+magnitude[3] => magnitude[3].IN1
+magnitude[4] => magnitude[4].IN1
+magnitude[5] => magnitude[5].IN1
+magnitude[6] => magnitude[6].IN1
+magnitude[7] => magnitude[7].IN1
+sign => hex_sign[6].DATAIN
+error => tens_normal_sel[0].IN1
+error => tens_normal_sel[1].IN1
+error => tens_normal_sel[2].IN1
+error => tens_normal_sel[3].IN1
+error => tens_normal_sel[4].IN1
+error => tens_normal_sel[5].IN1
+error => tens_normal_sel[6].IN1
+error => ones_normal_sel[0].IN1
+error => ones_normal_sel[1].IN1
+error => ones_normal_sel[2].IN1
+error => ones_normal_sel[3].IN1
+error => ones_normal_sel[4].IN1
+error => ones_normal_sel[5].IN1
+error => ones_normal_sel[6].IN1
+error => comb.IN1
+error => comb.IN1
+error => comb.IN1
+error => comb.IN1
+hex_sign[0] <= <VCC>
+hex_sign[1] <= <VCC>
+hex_sign[2] <= <VCC>
+hex_sign[3] <= <VCC>
+hex_sign[4] <= <VCC>
+hex_sign[5] <= <VCC>
+hex_sign[6] <= sign.DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[0] <= tens_normal_sel[0].DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[3] <= tens_normal_sel[3].DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[4] <= tens_normal_sel[4].DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[5] <= tens_normal_sel[5].DB_MAX_OUTPUT_PORT_TYPE
+hex_tens[6] <= tens_normal_sel[6].DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[0] <= ones_normal_sel[0].DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[2] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[3] <= ones_normal_sel[3].DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[4] <= ones_normal_sel[4].DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[5] <= ones_normal_sel[5].DB_MAX_OUTPUT_PORT_TYPE
+hex_ones[6] <= ones_normal_sel[6].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC
+magnitude[0] => magnitude[0].IN10
+magnitude[1] => magnitude[1].IN10
+magnitude[2] => magnitude[2].IN10
+magnitude[3] => magnitude[3].IN10
+magnitude[4] => magnitude[4].IN10
+magnitude[5] => magnitude[5].IN10
+magnitude[6] => magnitude[6].IN10
+magnitude[7] => magnitude[7].IN10
+tens[0] <= tens_x2[1].DB_MAX_OUTPUT_PORT_TYPE
+tens[1] <= tens_x2[2].DB_MAX_OUTPUT_PORT_TYPE
+tens[2] <= tens_x2[3].DB_MAX_OUTPUT_PORT_TYPE
+tens[3] <= tens_x2[4].DB_MAX_OUTPUT_PORT_TYPE
+ones[0] <= subtractor_8bit:GET_ONES.diff
+ones[1] <= subtractor_8bit:GET_ONES.diff
+ones[2] <= subtractor_8bit:GET_ONES.diff
+ones[3] <= subtractor_8bit:GET_ONES.diff
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP10
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP20
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP30
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP40
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP50
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP60
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP70
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP80
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP90
+a[0] => e0.IN0
+a[0] => WideAnd6.IN7
+a[0] => WideAnd13.IN7
+a[1] => e1.IN0
+a[1] => WideAnd5.IN6
+a[1] => WideAnd12.IN6
+a[2] => e2.IN0
+a[2] => WideAnd4.IN5
+a[2] => WideAnd11.IN5
+a[3] => e3.IN0
+a[3] => WideAnd3.IN4
+a[3] => WideAnd10.IN4
+a[4] => e4.IN0
+a[4] => WideAnd2.IN3
+a[4] => WideAnd9.IN3
+a[5] => e5.IN0
+a[5] => WideAnd1.IN2
+a[5] => WideAnd8.IN2
+a[6] => e6.IN0
+a[6] => WideAnd0.IN1
+a[6] => WideAnd7.IN1
+a[7] => e7.IN0
+a[7] => g7.IN0
+a[7] => l7.IN0
+b[0] => e0.IN1
+b[0] => WideAnd13.IN8
+b[0] => WideAnd6.IN8
+b[1] => e1.IN1
+b[1] => WideAnd12.IN7
+b[1] => WideAnd5.IN7
+b[2] => e2.IN1
+b[2] => WideAnd11.IN6
+b[2] => WideAnd4.IN6
+b[3] => e3.IN1
+b[3] => WideAnd10.IN5
+b[3] => WideAnd3.IN5
+b[4] => e4.IN1
+b[4] => WideAnd9.IN4
+b[4] => WideAnd2.IN4
+b[5] => e5.IN1
+b[5] => WideAnd8.IN3
+b[5] => WideAnd1.IN3
+b[6] => e6.IN1
+b[6] => WideAnd7.IN2
+b[6] => WideAnd0.IN2
+b[7] => e7.IN1
+b[7] => l7.IN1
+b[7] => g7.IN1
+greater <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+equal <= WideAnd14.DB_MAX_OUTPUT_PORT_TYPE
+less <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b_inv[0].IN1
+b[1] => b_inv[1].IN1
+b[2] => b_inv[2].IN1
+b[3] => b_inv[3].IN1
+b[4] => b_inv[4].IN1
+b[5] => b_inv[5].IN1
+b[6] => b_inv[6].IN1
+b[7] => b_inv[7].IN1
+diff[0] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[1] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[2] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[3] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[4] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[5] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[6] <= ripple_adder_8bit:SUB_ADDER.sum
+diff[7] <= ripple_adder_8bit:SUB_ADDER.sum
+cout <= ripple_adder_8bit:SUB_ADDER.cout
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+a[2] => a[2].IN1
+a[3] => a[3].IN1
+a[4] => a[4].IN1
+a[5] => a[5].IN1
+a[6] => a[6].IN1
+a[7] => a[7].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+b[2] => b[2].IN1
+b[3] => b[3].IN1
+b[4] => b[4].IN1
+b[5] => b[5].IN1
+b[6] => b[6].IN1
+b[7] => b[7].IN1
+cin => cin.IN1
+sum[0] <= full_adder:FA0.sum
+sum[1] <= full_adder:FA1.sum
+sum[2] <= full_adder:FA2.sum
+sum[3] <= full_adder:FA3.sum
+sum[4] <= full_adder:FA4.sum
+sum[5] <= full_adder:FA5.sum
+sum[6] <= full_adder:FA6.sum
+sum[7] <= full_adder:FA7.sum
+cout <= full_adder:FA7.cout
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA0
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA1
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA2
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA3
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA4
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA5
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA6
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA7
+a => x1.IN0
+a => c1.IN0
+b => x1.IN1
+b => c1.IN1
+cin => comb.IN1
+cin => c2.IN1
+sum <= comb.DB_MAX_OUTPUT_PORT_TYPE
+cout <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|seven_segment_decoder:DEC_TENS
+digit[0] => WideAnd1.IN0
+digit[0] => WideAnd3.IN0
+digit[0] => WideAnd5.IN0
+digit[0] => WideAnd7.IN0
+digit[0] => WideAnd9.IN0
+digit[0] => WideAnd0.IN0
+digit[0] => WideAnd2.IN0
+digit[0] => WideAnd4.IN0
+digit[0] => WideAnd6.IN0
+digit[0] => WideAnd8.IN0
+digit[1] => WideAnd2.IN1
+digit[1] => WideAnd3.IN1
+digit[1] => WideAnd6.IN1
+digit[1] => WideAnd7.IN1
+digit[1] => WideAnd0.IN1
+digit[1] => WideAnd1.IN1
+digit[1] => WideAnd4.IN1
+digit[1] => WideAnd5.IN1
+digit[1] => WideAnd8.IN1
+digit[1] => WideAnd9.IN1
+digit[2] => WideAnd4.IN2
+digit[2] => WideAnd5.IN2
+digit[2] => WideAnd6.IN2
+digit[2] => WideAnd7.IN2
+digit[2] => WideAnd0.IN2
+digit[2] => WideAnd1.IN2
+digit[2] => WideAnd2.IN2
+digit[2] => WideAnd3.IN2
+digit[2] => WideAnd8.IN2
+digit[2] => WideAnd9.IN2
+digit[3] => WideAnd8.IN3
+digit[3] => WideAnd9.IN3
+digit[3] => WideAnd0.IN3
+digit[3] => WideAnd1.IN3
+digit[3] => WideAnd2.IN3
+digit[3] => WideAnd3.IN3
+digit[3] => WideAnd4.IN3
+digit[3] => WideAnd5.IN3
+digit[3] => WideAnd6.IN3
+digit[3] => WideAnd7.IN3
+seg[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|calculator_top|result_display:RESULT_DISPLAYS|seven_segment_decoder:DEC_ONES
+digit[0] => WideAnd1.IN0
+digit[0] => WideAnd3.IN0
+digit[0] => WideAnd5.IN0
+digit[0] => WideAnd7.IN0
+digit[0] => WideAnd9.IN0
+digit[0] => WideAnd0.IN0
+digit[0] => WideAnd2.IN0
+digit[0] => WideAnd4.IN0
+digit[0] => WideAnd6.IN0
+digit[0] => WideAnd8.IN0
+digit[1] => WideAnd2.IN1
+digit[1] => WideAnd3.IN1
+digit[1] => WideAnd6.IN1
+digit[1] => WideAnd7.IN1
+digit[1] => WideAnd0.IN1
+digit[1] => WideAnd1.IN1
+digit[1] => WideAnd4.IN1
+digit[1] => WideAnd5.IN1
+digit[1] => WideAnd8.IN1
+digit[1] => WideAnd9.IN1
+digit[2] => WideAnd4.IN2
+digit[2] => WideAnd5.IN2
+digit[2] => WideAnd6.IN2
+digit[2] => WideAnd7.IN2
+digit[2] => WideAnd0.IN2
+digit[2] => WideAnd1.IN2
+digit[2] => WideAnd2.IN2
+digit[2] => WideAnd3.IN2
+digit[2] => WideAnd8.IN2
+digit[2] => WideAnd9.IN2
+digit[3] => WideAnd8.IN3
+digit[3] => WideAnd9.IN3
+digit[3] => WideAnd0.IN3
+digit[3] => WideAnd1.IN3
+digit[3] => WideAnd2.IN3
+digit[3] => WideAnd3.IN3
+digit[3] => WideAnd4.IN3
+digit[3] => WideAnd5.IN3
+digit[3] => WideAnd6.IN3
+digit[3] => WideAnd7.IN3
+seg[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+
+

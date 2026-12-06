@@ -1,0 +1,397 @@
+# Reading pref.tcl
+# do calculator_top_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/20.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/full_adder.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:15 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/full_adder.v 
+# -- Compiling module full_adder
+# 
+# Top level modules:
+# 	full_adder
+# End time: 21:33:15 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_8bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:15 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_8bit.v 
+# -- Compiling module ripple_adder_8bit
+# 
+# Top level modules:
+# 	ripple_adder_8bit
+# End time: 21:33:15 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/subtractor_8bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:15 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/subtractor_8bit.v 
+# -- Compiling module subtractor_8bit
+# 
+# Top level modules:
+# 	subtractor_8bit
+# End time: 21:33:15 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/comparator_8bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:15 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/comparator_8bit.v 
+# -- Compiling module comparator_8bit
+# 
+# Top level modules:
+# 	comparator_8bit
+# End time: 21:33:15 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/switch_encoder.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:15 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/switch_encoder.v 
+# -- Compiling module switch_encoder
+# 
+# Top level modules:
+# 	switch_encoder
+# End time: 21:33:15 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/seven_segment_decoder.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:15 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/seven_segment_decoder.v 
+# -- Compiling module seven_segment_decoder
+# 
+# Top level modules:
+# 	seven_segment_decoder
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/two_digit_to_binary.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/two_digit_to_binary.v 
+# -- Compiling module two_digit_to_binary
+# 
+# Top level modules:
+# 	two_digit_to_binary
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/register_4bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/register_4bit.v 
+# -- Compiling module register_4bit
+# 
+# Top level modules:
+# 	register_4bit
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/state_controller.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/state_controller.v 
+# -- Compiling module state_controller
+# 
+# Top level modules:
+# 	state_controller
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/button_pulse.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/button_pulse.v 
+# -- Compiling module button_pulse
+# 
+# Top level modules:
+# 	button_pulse
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/operation_encoder.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/operation_encoder.v 
+# -- Compiling module operation_encoder
+# 
+# Top level modules:
+# 	operation_encoder
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/input_storage.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/input_storage.v 
+# -- Compiling module input_storage
+# 
+# Top level modules:
+# 	input_storage
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/operand_builder.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/operand_builder.v 
+# -- Compiling module operand_builder
+# 
+# Top level modules:
+# 	operand_builder
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/sign_storage.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/sign_storage.v 
+# -- Compiling module sign_storage
+# 
+# Top level modules:
+# 	sign_storage
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/signed_addsub.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/signed_addsub.v 
+# -- Compiling module signed_addsub
+# 
+# Top level modules:
+# 	signed_addsub
+# End time: 21:33:16 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/range_checker.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:16 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/range_checker.v 
+# -- Compiling module range_checker
+# 
+# Top level modules:
+# 	range_checker
+# End time: 21:33:17 on Oct 01,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_16bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:17 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_16bit.v 
+# -- Compiling module ripple_adder_16bit
+# 
+# Top level modules:
+# 	ripple_adder_16bit
+# End time: 21:33:17 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/multiplier_8bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:17 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/multiplier_8bit.v 
+# -- Compiling module multiplier_8bit
+# 
+# Top level modules:
+# 	multiplier_8bit
+# End time: 21:33:17 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/signed_multiplier.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:17 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/signed_multiplier.v 
+# -- Compiling module signed_multiplier
+# 
+# Top level modules:
+# 	signed_multiplier
+# End time: 21:33:17 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/divider_8bit.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:17 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/divider_8bit.v 
+# -- Compiling module divider_8bit
+# 
+# Top level modules:
+# 	divider_8bit
+# End time: 21:33:17 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/result_selector.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:17 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/result_selector.v 
+# -- Compiling module result_selector
+# 
+# Top level modules:
+# 	result_selector
+# End time: 21:33:18 on Oct 01,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:18 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v 
+# -- Compiling module arithmetic_core
+# 
+# Top level modules:
+# 	arithmetic_core
+# End time: 21:33:18 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/binary_to_decimal.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:18 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/binary_to_decimal.v 
+# -- Compiling module binary_to_decimal
+# 
+# Top level modules:
+# 	binary_to_decimal
+# End time: 21:33:18 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/result_display.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:18 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/result_display.v 
+# -- Compiling module result_display
+# 
+# Top level modules:
+# 	result_display
+# End time: 21:33:18 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/input_display.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:18 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/input_display.v 
+# -- Compiling module input_display
+# 
+# Top level modules:
+# 	input_display
+# End time: 21:33:18 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/control_logic.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:18 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/control_logic.v 
+# -- Compiling module control_logic
+# 
+# Top level modules:
+# 	control_logic
+# End time: 21:33:19 on Oct 01,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/input_display_selector.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:19 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/input_display_selector.v 
+# -- Compiling module input_display_selector
+# 
+# Top level modules:
+# 	input_display_selector
+# End time: 21:33:19 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/key_debouncer_dual.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:19 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/key_debouncer_dual.v 
+# -- Compiling module key_debouncer_dual
+# 
+# Top level modules:
+# 	key_debouncer_dual
+# End time: 21:33:19 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -vlog01compat -work work +incdir+C:/Users/hp/Downloads/EC4010_Calculator {C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:19 on Oct 01,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/hp/Downloads/EC4010_Calculator" C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v 
+# -- Compiling module calculator_top
+# 
+# Top level modules:
+# 	calculator_top
+# End time: 21:33:19 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# Load canceled
+vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/subtractor_8bit.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:33:57 on Oct 01,2026
+# vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/subtractor_8bit.v 
+# -- Compiling module subtractor_8bit
+# 
+# Top level modules:
+# 	subtractor_8bit
+# End time: 21:33:57 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/tb_subtractor_8bit.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:34:03 on Oct 01,2026
+# vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/tb_subtractor_8bit.v 
+# -- Compiling module tb_subtractor_8bit
+# 
+# Top level modules:
+# 	tb_subtractor_8bit
+# End time: 21:34:04 on Oct 01,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vsim rtl_work.tb_subtractor_8bit
+# vsim rtl_work.tb_subtractor_8bit 
+# Start time: 21:34:15 on Oct 01,2026
+# Loading rtl_work.tb_subtractor_8bit
+# Loading rtl_work.subtractor_8bit
+# Loading rtl_work.ripple_adder_8bit
+# Loading rtl_work.full_adder
+add wave -position insertpoint sim:/tb_subtractor_8bit/*
+run 80ns
+# 8-bit Subtractor Test
+# Time	A	B	Diff	Cout
+# 10000	 10	  3	  7	1
+# 20000	 20	  5	 15	1
+# 30000	 50	 25	 25	1
+# 40000	100	 40	 60	1
+# 50000	 25	 25	  0	1
+# 60000	  5	 10	251	0
+# 70000	255	  1	254	1
+# ** Note: $finish    : C:/Users/hp/Downloads/EC4010_Calculator/tb_subtractor_8bit.v(42)
+#    Time: 70 ns  Iteration: 0  Instance: /tb_subtractor_8bit
+# 1
+# Break in Module tb_subtractor_8bit at C:/Users/hp/Downloads/EC4010_Calculator/tb_subtractor_8bit.v line 42
+quit -sim
+# End time: 21:35:52 on Oct 01,2026, Elapsed time: 0:01:37
+# Errors: 0, Warnings: 0
+vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/seven_segment_decoder.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:36:07 on Oct 01,2026
+# vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/seven_segment_decoder.v 
+# -- Compiling module seven_segment_decoder
+# 
+# Top level modules:
+# 	seven_segment_decoder
+# End time: 21:36:07 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/tb_seven_segment_decoder.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:36:12 on Oct 01,2026
+# vlog -reportprogress 300 -work work C:/Users/hp/Downloads/EC4010_Calculator/tb_seven_segment_decoder.v 
+# -- Compiling module tb_seven_segment_decoder
+# 
+# Top level modules:
+# 	tb_seven_segment_decoder
+# End time: 21:36:12 on Oct 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim rtl_work.tb_seven_segment_decoder
+# vsim rtl_work.tb_seven_segment_decoder 
+# Start time: 21:36:17 on Oct 01,2026
+# Loading rtl_work.tb_seven_segment_decoder
+# Loading rtl_work.seven_segment_decoder
+add wave -position insertpoint  \
+sim:/tb_seven_segment_decoder/digit
+add wave -position insertpoint  \
+sim:/tb_seven_segment_decoder/seg
+run 100ns
+# 7-Segment Decoder Test
+# Time	Digit	Seg
+# 10000	 0	1000000
+# 20000	 1	1111001
+# 30000	 2	0100100
+# 40000	 3	0110000
+# 50000	 4	0011001
+# 60000	 5	0010010
+# 70000	 6	0000010
+# 80000	 7	1111000
+# 90000	 8	0000000
+# 100000	 9	0010000
+# ** Note: $finish    : C:/Users/hp/Downloads/EC4010_Calculator/tb_seven_segment_decoder.v(47)
+#    Time: 100 ns  Iteration: 0  Instance: /tb_seven_segment_decoder
+# 1
+# Break in Module tb_seven_segment_decoder at C:/Users/hp/Downloads/EC4010_Calculator/tb_seven_segment_decoder.v line 47
+# End time: 22:08:43 on Oct 01,2026, Elapsed time: 0:32:26
+# Errors: 0, Warnings: 0

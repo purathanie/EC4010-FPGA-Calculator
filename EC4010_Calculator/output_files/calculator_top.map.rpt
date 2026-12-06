@@ -1,0 +1,1041 @@
+Analysis & Synthesis report for calculator_top
+Thu Oct 01 21:31:08 2026
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES"
+ 11. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10"
+ 12. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP90"
+ 13. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP80"
+ 14. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP70"
+ 15. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP60"
+ 16. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP50"
+ 17. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP40"
+ 18. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP30"
+ 19. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP20"
+ 20. Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP10"
+ 21. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT"
+ 22. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB"
+ 23. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|comparator_8bit:DIV_CMP"
+ 24. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|comparator_8bit:RANGE_LOW"
+ 25. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7"
+ 26. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6"
+ 27. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5"
+ 28. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4"
+ 29. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3"
+ 30. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2"
+ 31. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1"
+ 32. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT"
+ 33. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|range_checker:ADD_RANGE|comparator_8bit:RANGE_CMP"
+ 34. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA"
+ 35. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER"
+ 36. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB"
+ 37. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG"
+ 38. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|comparator_8bit:CMP"
+ 39. Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT"
+ 40. Port Connectivity Checks: "arithmetic_core:ARITHMETIC"
+ 41. Port Connectivity Checks: "operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES"
+ 42. Port Connectivity Checks: "operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10"
+ 43. Port Connectivity Checks: "state_controller:STATE_MACHINE"
+ 44. Port Connectivity Checks: "key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC"
+ 45. Post-Synthesis Netlist Statistics for Top Partition
+ 46. Elapsed Time Per Partition
+ 47. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Oct 01 21:31:08 2026       ;
+; Quartus Prime Version              ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                      ; calculator_top                              ;
+; Top-level Entity Name              ; calculator_top                              ;
+; Family                             ; MAX 10                                      ;
+; Total logic elements               ; 545                                         ;
+;     Total combinational functions  ; 533                                         ;
+;     Dedicated logic registers      ; 69                                          ;
+; Total registers                    ; 69                                          ;
+; Total pins                         ; 65                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
+; UFM blocks                         ; 0                                           ;
+; ADC blocks                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C7G     ;                    ;
+; Top-level entity name                                            ; calculator_top     ; calculator_top     ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-4         ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                   ;
++----------------------------------+-----------------+------------------------+------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                     ; Library ;
++----------------------------------+-----------------+------------------------+------------------------------------------------------------------+---------+
+; full_adder.v                     ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/full_adder.v             ;         ;
+; ripple_adder_8bit.v              ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_8bit.v      ;         ;
+; subtractor_8bit.v                ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/subtractor_8bit.v        ;         ;
+; comparator_8bit.v                ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/comparator_8bit.v        ;         ;
+; switch_encoder.v                 ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/switch_encoder.v         ;         ;
+; seven_segment_decoder.v          ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/seven_segment_decoder.v  ;         ;
+; two_digit_to_binary.v            ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/two_digit_to_binary.v    ;         ;
+; register_4bit.v                  ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/register_4bit.v          ;         ;
+; state_controller.v               ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/state_controller.v       ;         ;
+; button_pulse.v                   ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/button_pulse.v           ;         ;
+; operation_encoder.v              ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/operation_encoder.v      ;         ;
+; input_storage.v                  ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/input_storage.v          ;         ;
+; operand_builder.v                ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/operand_builder.v        ;         ;
+; sign_storage.v                   ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/sign_storage.v           ;         ;
+; signed_addsub.v                  ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/signed_addsub.v          ;         ;
+; range_checker.v                  ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/range_checker.v          ;         ;
+; ripple_adder_16bit.v             ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_16bit.v     ;         ;
+; multiplier_8bit.v                ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/multiplier_8bit.v        ;         ;
+; signed_multiplier.v              ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/signed_multiplier.v      ;         ;
+; divider_8bit.v                   ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/divider_8bit.v           ;         ;
+; result_selector.v                ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/result_selector.v        ;         ;
+; arithmetic_core.v                ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v        ;         ;
+; binary_to_decimal.v              ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/binary_to_decimal.v      ;         ;
+; result_display.v                 ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/result_display.v         ;         ;
+; input_display.v                  ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/input_display.v          ;         ;
+; control_logic.v                  ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/control_logic.v          ;         ;
+; input_display_selector.v         ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/input_display_selector.v ;         ;
+; key_debouncer_dual.v             ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/key_debouncer_dual.v     ;         ;
+; calculator_top.v                 ; yes             ; User Verilog HDL File  ; C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v         ;         ;
++----------------------------------+-----------------+------------------------+------------------------------------------------------------------+---------+
+
+
++-------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                       ;
++---------------------------------------------+---------------------+
+; Resource                                    ; Usage               ;
++---------------------------------------------+---------------------+
+; Estimated Total logic elements              ; 545                 ;
+;                                             ;                     ;
+; Total combinational functions               ; 533                 ;
+; Logic element usage by number of LUT inputs ;                     ;
+;     -- 4 input functions                    ; 367                 ;
+;     -- 3 input functions                    ; 115                 ;
+;     -- <=2 input functions                  ; 51                  ;
+;                                             ;                     ;
+; Logic elements by mode                      ;                     ;
+;     -- normal mode                          ; 533                 ;
+;     -- arithmetic mode                      ; 0                   ;
+;                                             ;                     ;
+; Total registers                             ; 69                  ;
+;     -- Dedicated logic registers            ; 69                  ;
+;     -- I/O registers                        ; 0                   ;
+;                                             ;                     ;
+; I/O pins                                    ; 65                  ;
+;                                             ;                     ;
+; Embedded Multiplier 9-bit elements          ; 0                   ;
+;                                             ;                     ;
+; Maximum fan-out node                        ; MAX10_CLK1_50~input ;
+; Maximum fan-out                             ; 69                  ;
+; Total fan-out                               ; 2191                ;
+; Average fan-out                             ; 2.99                ;
++---------------------------------------------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                      ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                                                             ; Entity Name            ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
+; |calculator_top                           ; 533 (7)             ; 69 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 65   ; 0            ; 0          ; |calculator_top                                                                                                                                 ; calculator_top         ; work         ;
+;    |arithmetic_core:ARITHMETIC|           ; 335 (0)             ; 19 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC                                                                                                      ; arithmetic_core        ; work         ;
+;       |divider_8bit:DIV_UNIT|             ; 58 (54)             ; 19 (19)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT                                                                                ; divider_8bit           ; work         ;
+;          |ripple_adder_8bit:INC_QUOTIENT| ; 2 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT                                                 ; ripple_adder_8bit      ; work         ;
+;             |full_adder:FA3|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA3                                  ; full_adder             ; work         ;
+;             |full_adder:FA5|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT|full_adder:FA5                                  ; full_adder             ; work         ;
+;          |subtractor_8bit:DIV_SUB|        ; 2 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB                                                        ; subtractor_8bit        ; work         ;
+;             |ripple_adder_8bit:SUB_ADDER| ; 2 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER                            ; ripple_adder_8bit      ; work         ;
+;                |full_adder:FA1|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA1             ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB|ripple_adder_8bit:SUB_ADDER|full_adder:FA6             ; full_adder             ; work         ;
+;       |result_selector:RESULT_MUX|        ; 48 (48)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|result_selector:RESULT_MUX                                                                           ; result_selector        ; work         ;
+;       |signed_addsub:ADD_UNIT|            ; 56 (15)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT                                                                               ; signed_addsub          ; work         ;
+;          |comparator_8bit:CMP|            ; 20 (20)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|comparator_8bit:CMP                                                           ; comparator_8bit        ; work         ;
+;          |ripple_adder_8bit:ADD_MAG|      ; 7 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG                                                     ; ripple_adder_8bit      ; work         ;
+;             |full_adder:FA1|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA1                                      ; full_adder             ; work         ;
+;             |full_adder:FA2|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA2                                      ; full_adder             ; work         ;
+;             |full_adder:FA3|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA3                                      ; full_adder             ; work         ;
+;             |full_adder:FA4|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA4                                      ; full_adder             ; work         ;
+;             |full_adder:FA5|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA5                                      ; full_adder             ; work         ;
+;             |full_adder:FA6|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG|full_adder:FA6                                      ; full_adder             ; work         ;
+;          |subtractor_8bit:SUB_AB|         ; 7 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB                                                        ; subtractor_8bit        ; work         ;
+;             |ripple_adder_8bit:SUB_ADDER| ; 7 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER                            ; ripple_adder_8bit      ; work         ;
+;                |full_adder:FA1|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA1             ; full_adder             ; work         ;
+;                |full_adder:FA2|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA2             ; full_adder             ; work         ;
+;                |full_adder:FA3|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA3             ; full_adder             ; work         ;
+;                |full_adder:FA4|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA4             ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA5             ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER|full_adder:FA7             ; full_adder             ; work         ;
+;          |subtractor_8bit:SUB_BA|         ; 7 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA                                                        ; subtractor_8bit        ; work         ;
+;             |ripple_adder_8bit:SUB_ADDER| ; 7 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER                            ; ripple_adder_8bit      ; work         ;
+;                |full_adder:FA1|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA1             ; full_adder             ; work         ;
+;                |full_adder:FA2|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA2             ; full_adder             ; work         ;
+;                |full_adder:FA3|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA3             ; full_adder             ; work         ;
+;                |full_adder:FA4|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA4             ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA5             ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA|ripple_adder_8bit:SUB_ADDER|full_adder:FA7             ; full_adder             ; work         ;
+;       |signed_addsub:SUB_UNIT|            ; 15 (15)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT                                                                               ; signed_addsub          ; work         ;
+;       |signed_multiplier:MUL_UNIT|        ; 158 (8)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT                                                                           ; signed_multiplier      ; work         ;
+;          |multiplier_8bit:MULT|           ; 150 (48)            ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT                                                      ; multiplier_8bit        ; work         ;
+;             |ripple_adder_16bit:ADD1|     ; 11 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA2|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA2               ; full_adder             ; work         ;
+;                |full_adder:FA3|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA3               ; full_adder             ; work         ;
+;                |full_adder:FA4|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA4               ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA5               ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA6               ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1|full_adder:FA7               ; full_adder             ; work         ;
+;             |ripple_adder_16bit:ADD2|     ; 20 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA2|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA2               ; full_adder             ; work         ;
+;                |full_adder:FA3|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA3               ; full_adder             ; work         ;
+;                |full_adder:FA4|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA4               ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA5               ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA6               ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA7               ; full_adder             ; work         ;
+;                |full_adder:FA8|           ; 5 (5)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA8               ; full_adder             ; work         ;
+;                |full_adder:FA9|           ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2|full_adder:FA9               ; full_adder             ; work         ;
+;             |ripple_adder_16bit:ADD3|     ; 15 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA10|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA10              ; full_adder             ; work         ;
+;                |full_adder:FA3|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA3               ; full_adder             ; work         ;
+;                |full_adder:FA4|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA4               ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA5               ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA6               ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA7               ; full_adder             ; work         ;
+;                |full_adder:FA8|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA8               ; full_adder             ; work         ;
+;                |full_adder:FA9|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3|full_adder:FA9               ; full_adder             ; work         ;
+;             |ripple_adder_16bit:ADD4|     ; 14 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA10|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA10              ; full_adder             ; work         ;
+;                |full_adder:FA11|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA11              ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA5               ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA6               ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA7               ; full_adder             ; work         ;
+;                |full_adder:FA8|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA8               ; full_adder             ; work         ;
+;                |full_adder:FA9|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4|full_adder:FA9               ; full_adder             ; work         ;
+;             |ripple_adder_16bit:ADD5|     ; 15 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA10|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA10              ; full_adder             ; work         ;
+;                |full_adder:FA11|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA11              ; full_adder             ; work         ;
+;                |full_adder:FA12|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA12              ; full_adder             ; work         ;
+;                |full_adder:FA5|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA5               ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA6               ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA7               ; full_adder             ; work         ;
+;                |full_adder:FA8|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA8               ; full_adder             ; work         ;
+;                |full_adder:FA9|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5|full_adder:FA9               ; full_adder             ; work         ;
+;             |ripple_adder_16bit:ADD6|     ; 16 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA10|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA10              ; full_adder             ; work         ;
+;                |full_adder:FA11|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA11              ; full_adder             ; work         ;
+;                |full_adder:FA12|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA12              ; full_adder             ; work         ;
+;                |full_adder:FA13|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA13              ; full_adder             ; work         ;
+;                |full_adder:FA6|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA6               ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA7               ; full_adder             ; work         ;
+;                |full_adder:FA8|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA8               ; full_adder             ; work         ;
+;                |full_adder:FA9|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6|full_adder:FA9               ; full_adder             ; work         ;
+;             |ripple_adder_16bit:ADD7|     ; 11 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7                              ; ripple_adder_16bit     ; work         ;
+;                |full_adder:FA10|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA10              ; full_adder             ; work         ;
+;                |full_adder:FA11|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA11              ; full_adder             ; work         ;
+;                |full_adder:FA12|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA12              ; full_adder             ; work         ;
+;                |full_adder:FA7|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA7               ; full_adder             ; work         ;
+;                |full_adder:FA8|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA8               ; full_adder             ; work         ;
+;                |full_adder:FA9|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7|full_adder:FA9               ; full_adder             ; work         ;
+;    |button_pulse:ENTER_BUTTON|            ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|button_pulse:ENTER_BUTTON                                                                                                       ; button_pulse           ; work         ;
+;    |button_pulse:SIGN_BUTTON|             ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|button_pulse:SIGN_BUTTON                                                                                                        ; button_pulse           ; work         ;
+;    |control_logic:CONTROLLER|             ; 8 (8)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|control_logic:CONTROLLER                                                                                                        ; control_logic          ; work         ;
+;    |input_display:INPUT_DISPLAYS|         ; 14 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_display:INPUT_DISPLAYS                                                                                                    ; input_display          ; work         ;
+;       |seven_segment_decoder:INPUT_ONES|  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_display:INPUT_DISPLAYS|seven_segment_decoder:INPUT_ONES                                                                   ; seven_segment_decoder  ; work         ;
+;       |seven_segment_decoder:INPUT_TENS|  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_display:INPUT_DISPLAYS|seven_segment_decoder:INPUT_TENS                                                                   ; seven_segment_decoder  ; work         ;
+;    |input_display_selector:INPUT_SELECT|  ; 9 (9)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_display_selector:INPUT_SELECT                                                                                             ; input_display_selector ; work         ;
+;    |input_storage:INPUT_MEMORY|           ; 14 (5)              ; 18 (2)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_storage:INPUT_MEMORY                                                                                                      ; input_storage          ; work         ;
+;       |register_4bit:REG_A_ONES|          ; 1 (1)               ; 4 (4)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_A_ONES                                                                             ; register_4bit          ; work         ;
+;       |register_4bit:REG_A_TENS|          ; 6 (6)               ; 4 (4)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_A_TENS                                                                             ; register_4bit          ; work         ;
+;       |register_4bit:REG_B_ONES|          ; 1 (1)               ; 4 (4)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_B_ONES                                                                             ; register_4bit          ; work         ;
+;       |register_4bit:REG_B_TENS|          ; 1 (1)               ; 4 (4)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_B_TENS                                                                             ; register_4bit          ; work         ;
+;    |key_debouncer_dual:KEY_DEBOUNCE|      ; 37 (33)             ; 24 (24)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE                                                                                                 ; key_debouncer_dual     ; work         ;
+;       |ripple_adder_16bit:COUNTER_INC|    ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC                                                                  ; ripple_adder_16bit     ; work         ;
+;          |full_adder:FA12|                ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA12                                                  ; full_adder             ; work         ;
+;          |full_adder:FA3|                 ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA3                                                   ; full_adder             ; work         ;
+;          |full_adder:FA6|                 ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA6                                                   ; full_adder             ; work         ;
+;          |full_adder:FA9|                 ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA9                                                   ; full_adder             ; work         ;
+;    |operand_builder:OPERANDS|             ; 30 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS                                                                                                        ; operand_builder        ; work         ;
+;       |two_digit_to_binary:BUILD_A|       ; 12 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A                                                                            ; two_digit_to_binary    ; work         ;
+;          |ripple_adder_8bit:ADD_ONES|     ; 10 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES                                                 ; ripple_adder_8bit      ; work         ;
+;             |full_adder:FA1|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA1                                  ; full_adder             ; work         ;
+;             |full_adder:FA2|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA2                                  ; full_adder             ; work         ;
+;             |full_adder:FA3|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA3                                  ; full_adder             ; work         ;
+;             |full_adder:FA4|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA4                                  ; full_adder             ; work         ;
+;             |full_adder:FA5|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA5                                  ; full_adder             ; work         ;
+;             |full_adder:FA6|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA6                                  ; full_adder             ; work         ;
+;             |full_adder:FA7|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES|full_adder:FA7                                  ; full_adder             ; work         ;
+;          |ripple_adder_8bit:ADD_X10|      ; 2 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10                                                  ; ripple_adder_8bit      ; work         ;
+;             |full_adder:FA4|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10|full_adder:FA4                                   ; full_adder             ; work         ;
+;       |two_digit_to_binary:BUILD_B|       ; 18 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B                                                                            ; two_digit_to_binary    ; work         ;
+;          |ripple_adder_8bit:ADD_ONES|     ; 14 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES                                                 ; ripple_adder_8bit      ; work         ;
+;             |full_adder:FA1|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA1                                  ; full_adder             ; work         ;
+;             |full_adder:FA2|              ; 3 (3)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA2                                  ; full_adder             ; work         ;
+;             |full_adder:FA3|              ; 3 (3)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA3                                  ; full_adder             ; work         ;
+;             |full_adder:FA4|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA4                                  ; full_adder             ; work         ;
+;             |full_adder:FA5|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA5                                  ; full_adder             ; work         ;
+;             |full_adder:FA6|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA6                                  ; full_adder             ; work         ;
+;             |full_adder:FA7|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_ONES|full_adder:FA7                                  ; full_adder             ; work         ;
+;          |ripple_adder_8bit:ADD_X10|      ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10                                                  ; ripple_adder_8bit      ; work         ;
+;             |full_adder:FA4|              ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA4                                   ; full_adder             ; work         ;
+;             |full_adder:FA5|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA5                                   ; full_adder             ; work         ;
+;             |full_adder:FA6|              ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|operand_builder:OPERANDS|two_digit_to_binary:BUILD_B|ripple_adder_8bit:ADD_X10|full_adder:FA6                                   ; full_adder             ; work         ;
+;    |result_display:RESULT_DISPLAYS|       ; 65 (30)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS                                                                                                  ; result_display         ; work         ;
+;       |binary_to_decimal:BIN_TO_DEC|      ; 33 (22)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC                                                                     ; binary_to_decimal      ; work         ;
+;          |comparator_8bit:CMP30|          ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP30                                               ; comparator_8bit        ; work         ;
+;          |comparator_8bit:CMP90|          ; 5 (5)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP90                                               ; comparator_8bit        ; work         ;
+;          |subtractor_8bit:GET_ONES|       ; 5 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES                                            ; subtractor_8bit        ; work         ;
+;             |ripple_adder_8bit:SUB_ADDER| ; 5 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER                ; ripple_adder_8bit      ; work         ;
+;                |full_adder:FA1|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA1 ; full_adder             ; work         ;
+;                |full_adder:FA2|           ; 3 (3)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA2 ; full_adder             ; work         ;
+;                |full_adder:FA3|           ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES|ripple_adder_8bit:SUB_ADDER|full_adder:FA3 ; full_adder             ; work         ;
+;       |seven_segment_decoder:DEC_ONES|    ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|result_display:RESULT_DISPLAYS|seven_segment_decoder:DEC_ONES                                                                   ; seven_segment_decoder  ; work         ;
+;    |sign_storage:SIGN_MEMORY|             ; 5 (5)               ; 2 (2)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|sign_storage:SIGN_MEMORY                                                                                                        ; sign_storage           ; work         ;
+;    |state_controller:STATE_MACHINE|       ; 7 (7)               ; 3 (3)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |calculator_top|state_controller:STATE_MACHINE                                                                                                  ; state_controller       ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 69    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 38    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------+
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |calculator_top|input_storage:INPUT_MEMORY|operation_reg[0]                       ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_A_TENS|q[3]          ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_A_ONES|q[3]          ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_B_TENS|q[2]          ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |calculator_top|input_storage:INPUT_MEMORY|register_4bit:REG_B_ONES|q[0]          ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|key0_hist[1]                      ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |calculator_top|key_debouncer_dual:KEY_DEBOUNCE|sample_counter[6]                 ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|quotient_reg[0]  ;
+; 4:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; Yes        ; |calculator_top|arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|remainder_reg[3] ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |calculator_top|state_controller:STATE_MACHINE|state[1]                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|subtractor_8bit:GET_ONES"     ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; diff[7..4] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; cout       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|ripple_adder_8bit:MAKE_X10" ;
++---------+--------+----------+--------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                              ;
++---------+--------+----------+--------------------------------------------------------------------------------------+
+; a[2..0] ; Input  ; Info     ; Stuck at GND                                                                         ;
+; a[7]    ; Input  ; Info     ; Stuck at GND                                                                         ;
+; b[7..5] ; Input  ; Info     ; Stuck at GND                                                                         ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                         ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                         ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.  ;
++---------+--------+----------+--------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP90"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[4..3] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[7]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[6]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[5]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[2]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[1]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP80"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[3..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[7]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[6]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[5]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[4]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP70"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[2..1] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[5..3] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[7]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[6]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP60"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[5..2] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[7..6] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[1..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP50"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[5..4] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[7..6] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[3..2] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[1]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP40"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[7..6] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[2..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[5]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[4]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[3]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP30"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[4..1] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[7..5] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP20"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[7..5] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[1..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[4]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[3]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[2]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC|comparator_8bit:CMP10"     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[7..4] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[3]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[2]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[1]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|ripple_adder_8bit:INC_QUOTIENT"       ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[7..1] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|subtractor_8bit:DIV_SUB"           ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT|comparator_8bit:DIV_CMP"           ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; less ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|comparator_8bit:RANGE_LOW"       ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[6..5] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[1..0] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[4..2] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[7]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; equal   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD7" ;
++---------+--------+----------+--------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                          ;
++---------+--------+----------+--------------------------------------------------------------------------------------------------+
+; b[6..0] ; Input  ; Info     ; Stuck at GND                                                                                     ;
+; b[15]   ; Input  ; Info     ; Stuck at GND                                                                                     ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                                     ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.              ;
++---------+--------+----------+--------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD6" ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                                        ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; b[15..14] ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; b[5..0]   ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.            ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD5" ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                                        ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; b[15..13] ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; b[4..0]   ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.            ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD4" ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                                        ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; b[15..12] ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; b[3..0]   ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.            ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD3" ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                                        ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; b[15..11] ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; b[2..0]   ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.            ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD2" ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                                        ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+; b[15..10] ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; b[1..0]   ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                                   ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.            ;
++-----------+--------+----------+------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT|ripple_adder_16bit:ADD1" ;
++----------+--------+----------+-------------------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                                         ;
++----------+--------+----------+-------------------------------------------------------------------------------------------------+
+; a[15..8] ; Input  ; Info     ; Stuck at GND                                                                                    ;
+; b[15..9] ; Input  ; Info     ; Stuck at GND                                                                                    ;
+; b[0]     ; Input  ; Info     ; Stuck at GND                                                                                    ;
+; cin      ; Input  ; Info     ; Stuck at GND                                                                                    ;
+; cout     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.             ;
++----------+--------+----------+-------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:SUB_UNIT" ;
++----------+-------+----------+-------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                         ;
++----------+-------+----------+-------------------------------------------------+
+; sub_mode ; Input ; Info     ; Stuck at VCC                                    ;
++----------+-------+----------+-------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|range_checker:ADD_RANGE|comparator_8bit:RANGE_CMP"          ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[6..5] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[1..0] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b[4..2] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[7]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; equal   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; less    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_BA"           ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB|ripple_adder_8bit:SUB_ADDER" ;
++------+-------+----------+--------------------------------------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                                                ;
++------+-------+----------+--------------------------------------------------------------------------------------------------------+
+; cin  ; Input ; Info     ; Stuck at VCC                                                                                           ;
++------+-------+----------+--------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB"           ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|ripple_adder_8bit:ADD_MAG"        ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cin  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|comparator_8bit:CMP"               ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                             ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+; equal ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT" ;
++----------+-------+----------+-------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                         ;
++----------+-------+----------+-------------------------------------------------+
+; sub_mode ; Input ; Info     ; Stuck at GND                                    ;
++----------+-------+----------+-------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "arithmetic_core:ARITHMETIC"                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; div_done ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_ONES"       ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[7..4] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10"        ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; a[2..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; a[7]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[7..5] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0]    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "state_controller:STATE_MACHINE"                                                      ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                             ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+; state ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC"                         ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; b[15..1] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0]     ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; cin      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 65                          ;
+; cycloneiii_ff         ; 69                          ;
+;     ENA               ; 38                          ;
+;     plain             ; 31                          ;
+; cycloneiii_lcell_comb ; 559                         ;
+;     normal            ; 559                         ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 24                          ;
+;         2 data inputs ; 51                          ;
+;         3 data inputs ; 115                         ;
+;         4 data inputs ; 367                         ;
+;                       ;                             ;
+; Max LUT depth         ; 28.00                       ;
+; Average LUT depth     ; 16.98                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+    Info: Processing started: Thu Oct 01 21:30:51 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off EC4010_Calculator -c calculator_top
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file full_adder.v
+    Info (12023): Found entity 1: full_adder File: C:/Users/hp/Downloads/EC4010_Calculator/full_adder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file ripple_adder_8bit.v
+    Info (12023): Found entity 1: ripple_adder_8bit File: C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_8bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file subtractor_8bit.v
+    Info (12023): Found entity 1: subtractor_8bit File: C:/Users/hp/Downloads/EC4010_Calculator/subtractor_8bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file comparator_8bit.v
+    Info (12023): Found entity 1: comparator_8bit File: C:/Users/hp/Downloads/EC4010_Calculator/comparator_8bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file switch_encoder.v
+    Info (12023): Found entity 1: switch_encoder File: C:/Users/hp/Downloads/EC4010_Calculator/switch_encoder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file seven_segment_decoder.v
+    Info (12023): Found entity 1: seven_segment_decoder File: C:/Users/hp/Downloads/EC4010_Calculator/seven_segment_decoder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file two_digit_to_binary.v
+    Info (12023): Found entity 1: two_digit_to_binary File: C:/Users/hp/Downloads/EC4010_Calculator/two_digit_to_binary.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file register_4bit.v
+    Info (12023): Found entity 1: register_4bit File: C:/Users/hp/Downloads/EC4010_Calculator/register_4bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file state_controller.v
+    Info (12023): Found entity 1: state_controller File: C:/Users/hp/Downloads/EC4010_Calculator/state_controller.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file button_pulse.v
+    Info (12023): Found entity 1: button_pulse File: C:/Users/hp/Downloads/EC4010_Calculator/button_pulse.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file operation_encoder.v
+    Info (12023): Found entity 1: operation_encoder File: C:/Users/hp/Downloads/EC4010_Calculator/operation_encoder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file input_storage.v
+    Info (12023): Found entity 1: input_storage File: C:/Users/hp/Downloads/EC4010_Calculator/input_storage.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file operand_builder.v
+    Info (12023): Found entity 1: operand_builder File: C:/Users/hp/Downloads/EC4010_Calculator/operand_builder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file sign_storage.v
+    Info (12023): Found entity 1: sign_storage File: C:/Users/hp/Downloads/EC4010_Calculator/sign_storage.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file signed_addsub.v
+    Info (12023): Found entity 1: signed_addsub File: C:/Users/hp/Downloads/EC4010_Calculator/signed_addsub.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file range_checker.v
+    Info (12023): Found entity 1: range_checker File: C:/Users/hp/Downloads/EC4010_Calculator/range_checker.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file ripple_adder_16bit.v
+    Info (12023): Found entity 1: ripple_adder_16bit File: C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_16bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file multiplier_8bit.v
+    Info (12023): Found entity 1: multiplier_8bit File: C:/Users/hp/Downloads/EC4010_Calculator/multiplier_8bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file signed_multiplier.v
+    Info (12023): Found entity 1: signed_multiplier File: C:/Users/hp/Downloads/EC4010_Calculator/signed_multiplier.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file divider_8bit.v
+    Info (12023): Found entity 1: divider_8bit File: C:/Users/hp/Downloads/EC4010_Calculator/divider_8bit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file result_selector.v
+    Info (12023): Found entity 1: result_selector File: C:/Users/hp/Downloads/EC4010_Calculator/result_selector.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file arithmetic_core.v
+    Info (12023): Found entity 1: arithmetic_core File: C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file binary_to_decimal.v
+    Info (12023): Found entity 1: binary_to_decimal File: C:/Users/hp/Downloads/EC4010_Calculator/binary_to_decimal.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file result_display.v
+    Info (12023): Found entity 1: result_display File: C:/Users/hp/Downloads/EC4010_Calculator/result_display.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file input_display.v
+    Info (12023): Found entity 1: input_display File: C:/Users/hp/Downloads/EC4010_Calculator/input_display.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file control_logic.v
+    Info (12023): Found entity 1: control_logic File: C:/Users/hp/Downloads/EC4010_Calculator/control_logic.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file input_display_selector.v
+    Info (12023): Found entity 1: input_display_selector File: C:/Users/hp/Downloads/EC4010_Calculator/input_display_selector.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file key_debouncer_dual.v
+    Info (12023): Found entity 1: key_debouncer_dual File: C:/Users/hp/Downloads/EC4010_Calculator/key_debouncer_dual.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file calculator_top.v
+    Info (12023): Found entity 1: calculator_top File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file tb_subtractor_8bit.v
+    Info (12023): Found entity 1: tb_subtractor_8bit File: C:/Users/hp/Downloads/EC4010_Calculator/tb_subtractor_8bit.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file tb_seven_segment_decoder.v
+    Info (12023): Found entity 1: tb_seven_segment_decoder File: C:/Users/hp/Downloads/EC4010_Calculator/tb_seven_segment_decoder.v Line: 3
+Info (12127): Elaborating entity "calculator_top" for the top level hierarchy
+Info (12128): Elaborating entity "key_debouncer_dual" for hierarchy "key_debouncer_dual:KEY_DEBOUNCE" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 190
+Info (12128): Elaborating entity "ripple_adder_16bit" for hierarchy "key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC" File: C:/Users/hp/Downloads/EC4010_Calculator/key_debouncer_dual.v Line: 35
+Info (12128): Elaborating entity "full_adder" for hierarchy "key_debouncer_dual:KEY_DEBOUNCE|ripple_adder_16bit:COUNTER_INC|full_adder:FA0" File: C:/Users/hp/Downloads/EC4010_Calculator/ripple_adder_16bit.v Line: 20
+Info (12128): Elaborating entity "button_pulse" for hierarchy "button_pulse:ENTER_BUTTON" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 209
+Info (12128): Elaborating entity "switch_encoder" for hierarchy "switch_encoder:DIGIT_ENCODER" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 240
+Info (12128): Elaborating entity "operation_encoder" for hierarchy "operation_encoder:OP_ENCODER" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 259
+Info (12128): Elaborating entity "state_controller" for hierarchy "state_controller:STATE_MACHINE" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 282
+Info (12128): Elaborating entity "control_logic" for hierarchy "control_logic:CONTROLLER" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 318
+Info (12128): Elaborating entity "input_storage" for hierarchy "input_storage:INPUT_MEMORY" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 364
+Info (12128): Elaborating entity "register_4bit" for hierarchy "input_storage:INPUT_MEMORY|register_4bit:REG_A_TENS" File: C:/Users/hp/Downloads/EC4010_Calculator/input_storage.v Line: 32
+Info (12128): Elaborating entity "sign_storage" for hierarchy "sign_storage:SIGN_MEMORY" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 387
+Info (12128): Elaborating entity "operand_builder" for hierarchy "operand_builder:OPERANDS" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 412
+Info (12128): Elaborating entity "two_digit_to_binary" for hierarchy "operand_builder:OPERANDS|two_digit_to_binary:BUILD_A" File: C:/Users/hp/Downloads/EC4010_Calculator/operand_builder.v Line: 18
+Info (12128): Elaborating entity "ripple_adder_8bit" for hierarchy "operand_builder:OPERANDS|two_digit_to_binary:BUILD_A|ripple_adder_8bit:ADD_X10" File: C:/Users/hp/Downloads/EC4010_Calculator/two_digit_to_binary.v Line: 36
+Info (12128): Elaborating entity "arithmetic_core" for hierarchy "arithmetic_core:ARITHMETIC" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 443
+Info (12128): Elaborating entity "signed_addsub" for hierarchy "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT" File: C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v Line: 76
+Info (12128): Elaborating entity "comparator_8bit" for hierarchy "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|comparator_8bit:CMP" File: C:/Users/hp/Downloads/EC4010_Calculator/signed_addsub.v Line: 79
+Info (12128): Elaborating entity "subtractor_8bit" for hierarchy "arithmetic_core:ARITHMETIC|signed_addsub:ADD_UNIT|subtractor_8bit:SUB_AB" File: C:/Users/hp/Downloads/EC4010_Calculator/signed_addsub.v Line: 106
+Info (12128): Elaborating entity "range_checker" for hierarchy "arithmetic_core:ARITHMETIC|range_checker:ADD_RANGE" File: C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v Line: 84
+Info (12128): Elaborating entity "signed_multiplier" for hierarchy "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT" File: C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v Line: 127
+Info (12128): Elaborating entity "multiplier_8bit" for hierarchy "arithmetic_core:ARITHMETIC|signed_multiplier:MUL_UNIT|multiplier_8bit:MULT" File: C:/Users/hp/Downloads/EC4010_Calculator/signed_multiplier.v Line: 32
+Info (12128): Elaborating entity "divider_8bit" for hierarchy "arithmetic_core:ARITHMETIC|divider_8bit:DIV_UNIT" File: C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v Line: 150
+Info (12128): Elaborating entity "result_selector" for hierarchy "arithmetic_core:ARITHMETIC|result_selector:RESULT_MUX" File: C:/Users/hp/Downloads/EC4010_Calculator/arithmetic_core.v Line: 184
+Info (12128): Elaborating entity "input_display_selector" for hierarchy "input_display_selector:INPUT_SELECT" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 468
+Info (12128): Elaborating entity "input_display" for hierarchy "input_display:INPUT_DISPLAYS" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 489
+Info (12128): Elaborating entity "seven_segment_decoder" for hierarchy "input_display:INPUT_DISPLAYS|seven_segment_decoder:INPUT_TENS" File: C:/Users/hp/Downloads/EC4010_Calculator/input_display.v Line: 19
+Info (12128): Elaborating entity "result_display" for hierarchy "result_display:RESULT_DISPLAYS" File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 518
+Info (12128): Elaborating entity "binary_to_decimal" for hierarchy "result_display:RESULT_DISPLAYS|binary_to_decimal:BIN_TO_DEC" File: C:/Users/hp/Downloads/EC4010_Calculator/result_display.v Line: 29
+Warning (10036): Verilog HDL or VHDL warning at binary_to_decimal.v(33): object "t0" assigned a value but never read File: C:/Users/hp/Downloads/EC4010_Calculator/binary_to_decimal.v Line: 33
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 8
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 8
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 8
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 8
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 8
+    Warning (13410): Pin "HEX2[0]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 12
+    Warning (13410): Pin "HEX2[1]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 12
+    Warning (13410): Pin "HEX2[2]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 12
+    Warning (13410): Pin "HEX2[3]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 12
+    Warning (13410): Pin "HEX2[4]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 12
+    Warning (13410): Pin "HEX2[5]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 12
+    Warning (13410): Pin "HEX5[0]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 16
+    Warning (13410): Pin "HEX5[1]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 16
+    Warning (13410): Pin "HEX5[2]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 16
+    Warning (13410): Pin "HEX5[3]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 16
+    Warning (13410): Pin "HEX5[4]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 16
+    Warning (13410): Pin "HEX5[5]" is stuck at VCC File: C:/Users/hp/Downloads/EC4010_Calculator/calculator_top.v Line: 16
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 614 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 13 input pins
+    Info (21059): Implemented 52 output pins
+    Info (21061): Implemented 549 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 20 warnings
+    Info: Peak virtual memory: 4759 megabytes
+    Info: Processing ended: Thu Oct 01 21:31:08 2026
+    Info: Elapsed time: 00:00:17
+    Info: Total CPU time (on all processors): 00:00:31
+
+
